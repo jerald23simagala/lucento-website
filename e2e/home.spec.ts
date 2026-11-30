@@ -98,6 +98,26 @@ test.describe('homepage', () => {
     expect(errors).toEqual([]);
   });
 
+  test('tablets get the section links and the Play button; only phones get the menu', async ({ page }) => {
+    // 720 px is a foldable held upright, 820 an iPad held upright (critic 2026-11-08: the links fit there).
+    for (const width of [720, 820]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/');
+      await expect(page.locator('.nav'), `${width}`).toBeVisible();
+      await expect(page.locator('.header-cta'), `${width}`).toBeVisible();
+      await expect(page.locator('.menu'), `${width}`).toBeHidden();
+      const [lastLink, button] = await page.evaluate(() => [
+        document.querySelectorAll('.nav a')[3].getBoundingClientRect().right,
+        document.querySelector('.header-cta')!.getBoundingClientRect().left,
+      ]);
+      expect(button - lastLink, `${width}: room before the Play button`).toBeGreaterThanOrEqual(24);
+      expect(await overflow(page), `${width}`).toBeLessThanOrEqual(1);
+    }
+    await page.setViewportSize({ width: 719, height: 900 });
+    await expect(page.locator('.menu')).toBeVisible();
+    await expect(page.locator('.nav')).toBeHidden();
+  });
+
   test('the hero stage shows the Dashboard in focus, Budget and Wallets beside it, and no more', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');

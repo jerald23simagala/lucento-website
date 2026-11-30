@@ -216,7 +216,10 @@ a.play:hover { color: #fff; background: #111; }
   color: var(--color-ink); font-weight: 600; text-decoration: none;
 }
 .menu-panel a:hover { background: var(--color-tint); }
-@media (min-width: 68em) {
+/* The section links and the Play button show from 45em (720 px): on a tablet held upright or a foldable they fit with
+   room to spare, so the menu is for phones only (measured 27-30 Nov: at 720 px the gap before the button is 57 px;
+   em follows the reader's text size, so with larger text the menu returns at a proportionally wider window). */
+@media (min-width: 45em) {
   .nav { display: flex; gap: 0; }
   .menu { display: none; }
   .header-cta { display: block; }
