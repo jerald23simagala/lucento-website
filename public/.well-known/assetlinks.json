@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.lucento.app",
+      "sha256_cert_fingerprints": [
+        "FC:51:B6:25:49:2D:5F:38:76:CE:A3:78:55:FA:50:9A:8D:1F:21:B4:72:BF:62:4E:AC:3C:14:CA:D8:0F:D6:34",
+        "9B:49:BD:D5:44:FD:77:61:C2:BE:F6:B2:8F:C4:83:3E:EF:DB:9A:62:B3:40:33:25:23:75:D3:4D:DD:57:BD:06"
+      ]
+    }
+  }
+]

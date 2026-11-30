@@ -449,12 +449,13 @@ a.play:hover { color: #fff; background: #111; }
   .type-phone { --phone-w: 330px; }
 }
 
-.demo-steps { display: grid; gap: 0; padding: 0; margin: 0; list-style: none; border-top: 1px solid var(--color-line); counter-reset: step; }
-.demo-steps > li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: var(--space-3); padding: var(--space-4) 0; border-bottom: 1px solid var(--color-line); }
-.demo-steps > li > div { display: grid; gap: var(--space-1); justify-items: start; min-width: 0; }
-.demo-steps b { font-weight: 700; letter-spacing: -0.01em; }
-.demo-steps .muted { font-size: var(--text-body-small); }
-.demo-step-no {
+/* Numbered steps: the replica's (.demo-steps) and the same list elsewhere (.steps, on /join). */
+.demo-steps, .steps { display: grid; gap: 0; padding: 0; margin: 0; list-style: none; border-top: 1px solid var(--color-line); counter-reset: step; }
+.demo-steps > li, .steps > li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: var(--space-3); padding: var(--space-4) 0; border-bottom: 1px solid var(--color-line); }
+.demo-steps > li > div, .steps > li > div { display: grid; gap: var(--space-1); justify-items: start; min-width: 0; }
+.demo-steps b, .steps b { font-weight: 700; letter-spacing: -0.01em; }
+.demo-steps .muted, .steps .muted { font-size: var(--text-body-small); }
+.demo-step-no, .step-no {
   display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; border: 1.5px solid var(--color-line-strong);
   font-weight: 800; font-size: 0.875rem; font-variant-numeric: tabular-nums;
 }
@@ -1049,6 +1050,16 @@ html:not(.js) .sheet:target { display: block; position: static; width: auto; mar
 .prose h3 { margin: var(--space-8) 0 var(--space-2); }
 .prose p, .prose ul, .prose ol { margin: 0 0 var(--space-4); }
 .prose li + li { margin-top: var(--space-2); }
+/* /join: a Lucento Shared invitation the app couldn't open itself. One column: the invitation, what to do on this
+   device (the script shows one note or the Open in Lucento button), then the steps. */
+.join { display: grid; gap: var(--space-6); padding-block: clamp(var(--space-12), 7vw, 104px) var(--section); }
+.join [hidden] { display: none !important; }
+.join-head { display: grid; gap: var(--space-4); }
+.join-alert { max-width: 40rem; padding: var(--space-4) var(--space-5); border: 1px solid transparent; border-radius: var(--radius-md); background: var(--color-tint); color: var(--color-ink); font-weight: 600; } /* the transparent border shows in forced colours */
+.join-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); }
+.join-how { display: grid; gap: var(--space-3); max-width: 40rem; margin-top: var(--space-6); }
+.join-private { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-3); max-width: 40rem; color: var(--color-ink-muted); font-size: var(--text-body-small); }
+.join-private a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
 
 
 /* ---------------------------------------------------------------- forced colours */

@@ -3,7 +3,10 @@
 The website's design rules and system. The 2026-11-08 reimagination made the site one page for the whole product,
 plus the privacy policy (`/privacy`) and the terms (`/terms`). The interactive demo was retired the same day
 (owner); `/demo` and `/how-to` redirect home. Pages that must exist for other reasons also stay: `/delete-account` (Google Play's web deletion
-requirement; the app links to it) and `/auth/confirmed` (the sign-up email lands there).
+requirement; the app links to it), `/auth/confirmed` (the sign-up email lands there) and `/join` (2026-11-30: a Lucento
+Shared invitation's QR code and link point at `/join#<code>`; when the app can't open the link itself, this page offers
+Open in Lucento on Android and explains elsewhere. The code after `#` is read only in the browser and never sent; the
+page is noindex and out of the sitemap; `src/lib/join-link.ts` holds the app's intent contract).
 
 ## Permanent principles
 
