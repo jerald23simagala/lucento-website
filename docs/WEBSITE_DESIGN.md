@@ -125,7 +125,8 @@ requirement; the app links to it) and `/auth/confirmed` (the sign-up email lands
 
 The header lists the sections in page order (Themes, Features, Pricing, FAQ; currencies and Shared are features,
 owner review 3) with the Play
-status on wide screens; phones get an icon menu.
+status from 45em (720 px), so tablets held upright and foldables get the links too; phones get an icon menu. The
+breakpoint is in em, so with larger text the menu returns at a proportionally wider window.
 
 ## Screens
 
