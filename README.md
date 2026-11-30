@@ -43,7 +43,8 @@ either. Don't edit `tokens.css` by hand; `npm run verify` fails if it is stale.
 
 ### The website's design (2026-11-08)
 
-The site is one page for the whole product plus `/privacy`, `/terms`, `/delete-account` and `/auth/confirmed`;
+The site is one page for the whole product plus `/privacy`, `/terms`, `/delete-account`, `/auth/confirmed` and `/join`
+(where a Lucento Shared invitation lands when the app can't open it);
 `/pricing`, `/how-to` and `/demo` (the retired interactive demo) redirect. **Read `docs/WEBSITE_DESIGN.md` first**: it holds the permanent
 design principles (typography first, real app screens, no template card grids, purposeful motion, designed mobile
 layouts) and the system. `CLAUDE.md` summarises them for Claude.
@@ -87,8 +88,9 @@ src/components/             ContentPage + LegalBody (reading pages)
 src/data/                   content.ts (screens, themes, FAQ), plans.ts, site.ts (contact, Play link, playListed),
                             screen-tops.json (generated), demo.ts, legal.ts (generated from the app: tools/legal/export_legal.py — don't edit)
 src/pages/                  index, privacy, terms, delete-account (Play's account-deletion page),
-                            auth/confirmed, api/* (AI proxy, billing), 404, robots.txt
-e2e/home.spec.ts            Playwright checks
+                            auth/confirmed, join (Lucento Shared invitations), api/* (AI proxy, billing), 404, robots.txt
+src/lib/                    money.ts (amounts), join-link.ts (the invitation code and the app's intent)
+e2e/                        Playwright checks: home.spec.ts, join.spec.ts, security.spec.ts (built site), api.spec.ts
 brand/logo/                 Rising Crest logo: symbol, wordmark, lockups, Android
 public/                     screens/, brand/scenery/, og-lucento.png, favicon
 ```

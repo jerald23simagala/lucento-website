@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 // The built site with the headers Vercel serves (scripts/serve-static.mjs): security audit F-09.
-const PAGES = ['/', '/privacy', '/terms', '/delete-account', '/auth/confirmed', '/no-such-page'];
+const PAGES = ['/', '/privacy', '/terms', '/delete-account', '/auth/confirmed', '/join', '/no-such-page'];
 
 test.describe('built site: security headers and content security policy', () => {
   for (const path of PAGES) {
@@ -39,6 +39,43 @@ test.describe('built site: security headers and content security policy', () => 
     });
     expect(ran.pwned).toBe(false);
     expect(ran.directive).toMatch(/^script-src/);
+  });
+
+  test('a Lucento Shared invitation code never leaves the page', async ({ browser, baseURL }) => {
+    // src/pages/join.astro: the code arrives after "#", which browsers never send. The page must not send it either:
+    // no request may carry it (address, headers such as Referer, or body), nothing may store it, and the page may reach
+    // nothing but the site itself. /_vercel/ is where Vercel's analytics would load from if they were ever switched on.
+    const CODE = 'AbCdEfGhIjKlMnOpQrStUv';
+    const context = await browser.newContext({
+      userAgent: 'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36',
+      viewport: { width: 360, height: 780 },
+      isMobile: true,
+      hasTouch: true,
+    });
+    const page = await context.newPage();
+    const sent: string[] = [];
+    const checks: Promise<string | null>[] = [];
+    page.on('request', (request) => {
+      const address = request.url().split('#')[0]; // what goes on the wire: never the fragment
+      if (address.startsWith('data:')) return;
+      sent.push(address);
+      checks.push(
+        request.allHeaders().then((headers) =>
+          [address, JSON.stringify(headers), request.postData() ?? ''].join('\n').includes(CODE) ? `${request.method()} ${address}` : null),
+      );
+    });
+    await page.goto(`/join#${CODE}`);
+    await page.waitForLoadState('networkidle');
+    // The script ran under the policy: the button holds the code, so the check below isn't passing on an idle page.
+    await expect(page.getByRole('link', { name: 'Open in Lucento' })).toHaveAttribute('href', new RegExp(`^intent://www\\.lucentoapp\\.com/join\\?code=${CODE}#Intent;`));
+    expect((await Promise.all(checks)).filter(Boolean)).toEqual([]);
+    const origin = new URL(baseURL!).origin;
+    expect(sent.length).toBeGreaterThan(0);
+    expect(sent.filter((address) => new URL(address).origin !== origin || new URL(address).pathname.startsWith('/_vercel/'))).toEqual([]);
+    const kept = await page.evaluate(() => [document.cookie, JSON.stringify({ ...localStorage }), JSON.stringify({ ...sessionStorage })].join(' '));
+    expect(kept).not.toContain(CODE);
+    expect(page.url()).toBe(`${origin}/join#${CODE}`);
+    await context.close();
   });
 
   test('every page sends the security headers', async ({ request }) => {

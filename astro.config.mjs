@@ -12,6 +12,9 @@ import { injectScriptPolicy } from './scripts/csp.mjs';
 // LUCENTO_SITE_URL is the name set on Vercel; SITE_URL still works.
 const site = process.env.SITE_URL || process.env.LUCENTO_SITE_URL || undefined;
 
+/** Pages kept out of the sitemap (they carry noindex). */
+const unlisted = (/** @type {string} */ path) => path.startsWith('/auth/') || /^\/join\/?$/.test(path);
+
 /** Astro writes page HTML itself, so defer the stylesheets after the build. */
 /**
  * @param {string} html
@@ -76,9 +79,10 @@ export default defineConfig({
     // Browsers still ask for /favicon.ico; the SVG icon is the only one.
     '/favicon.ico': { status: 308, destination: '/favicon.svg' },
   },
-  // The sitemap lists only pages meant for search. /auth/ pages (the email-confirmed landing) carry noindex, and a
-  // noindex page in the sitemap is a mixed signal Search Console reports as "Submitted URL marked noindex".
-  integrations: [...(site ? [sitemap({ filter: (page) => !new URL(page).pathname.startsWith('/auth/') })] : []), deferBuiltStyles()],
+  // The sitemap lists only pages meant for search. /auth/ pages (the email-confirmed landing) and /join (where a Lucento
+  // Shared invitation lands) carry noindex, and a noindex page in the sitemap is a mixed signal Search Console reports
+  // as "Submitted URL marked noindex".
+  integrations: [...(site ? [sitemap({ filter: (page) => !unlisted(new URL(page).pathname) })] : []), deferBuiltStyles()],
   // Pages stay static; only on-demand routes (src/pages/api/interpret.ts, prerender = false) become Vercel Functions.
   adapter: vercel(),
   // The site uses no astro:assets images. The pass-through service keeps Astro's on-demand optimizer (sharp/libvips,

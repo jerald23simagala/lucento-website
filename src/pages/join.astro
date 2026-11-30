@@ -1,0 +1,119 @@
+---
+/**
+ * Lucento Shared: where an invitation lands when the app can't open it itself. The Owner invites by QR code or link
+ * (lucento-android, 2026-11-30); whoever scans it only asks to join, and nothing is shared until the Owner lets them in.
+ * Both carry https://www.lucentoapp.com/join#<code>. When Lucento is installed and Android has verified the link, the
+ * app opens and this page isn't seen. It serves everyone else: no app yet, a link that opened in the browser, a
+ * computer or an iPhone.
+ *
+ * The code stays in the browser. It sits after "#", which browsers never send, so the site (and Vercel's logs) never
+ * receive it. The script reads it into a variable and puts it only in the "Open in Lucento" intent (src/lib/join-link.ts),
+ * which Chrome resolves on the phone. It is never fetched, stored, logged or copied into a query string, and the site
+ * runs no analytics or third-party scripts (scripts/csp.mjs allows only its own). e2e/security.spec.ts checks that no
+ * request carries it. Out of search: noindex here, and left out of the sitemap (astro.config.mjs). No canonical link or
+ * og:url either, so a link preview can't swap the shared address (with its code) for one without it.
+ */
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PlayCta from '../components/site/PlayCta.astro';
+---
+
+<SiteLayout
+  title="Join a Shared Space in Lucento"
+  description="Someone invited you to share their finances in Lucento. Open this link on your Android phone to continue in the app."
+  noindex
+  noCanonical
+>
+  <section class="wrap-narrow join" aria-labelledby="join-title">
+    <div class="join-head">
+      <p class="eyebrow">Lucento Shared</p>
+      <h1 id="join-title" class="headline">Join a Shared Space <span class="accent">in Lucento.</span></h1>
+      <p class="lede">
+        Someone invited you to share their finances in Lucento. Open this link on your Android phone to continue in the
+        app.
+      </p>
+    </div>
+    <p class="join-alert" data-join="elsewhere" hidden>
+      Lucento is an Android app, so it can’t open here. Open this link, or scan the QR code, on the Android phone you’ll
+      use.
+    </p>
+    <p class="join-alert" data-join="missing" hidden>
+      This link is missing its invitation code. Scan the QR code again, or ask the person who invited you to send the
+      link again.
+    </p>
+    <div class="join-actions" data-join="actions">
+      <PlayCta />
+    </div>
+
+    <div class="join-how">
+      <h2 id="join-how" class="title">How to join</h2>
+      <ol class="steps" aria-labelledby="join-how">
+        <li>
+          <span class="step-no" aria-hidden="true">1</span>
+          <div>
+            <b>Get Lucento from Google Play.</b>
+            <span class="muted">It’s free to download.</span>
+          </div>
+        </li>
+        <li>
+          <span class="step-no" aria-hidden="true">2</span>
+          <div>
+            <b>Come back to this link, or scan the QR code again.</b>
+            <span class="muted">It opens Lucento.</span>
+          </div>
+        </li>
+        <li>
+          <span class="step-no" aria-hidden="true">3</span>
+          <div>
+            <b>Sign in and ask to join.</b>
+            <span class="muted">Nothing is shared until the person who invited you lets you in.</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <p class="join-private">
+      <span>This page doesn’t send your invitation code anywhere.</span>
+      <a href="/privacy">Privacy Policy</a>
+    </p>
+  </section>
+</SiteLayout>
+
+<script>
+  import { inviteCode, isAndroid, openInLucento } from '../lib/join-link';
+
+  // The code lives in this script only: read from the fragment, put into the intent, and never sent, stored, logged
+  // or copied into the address's query string.
+  const actions = document.querySelector<HTMLElement>('[data-join="actions"]');
+  const elsewhere = document.querySelector<HTMLElement>('[data-join="elsewhere"]');
+  const missing = document.querySelector<HTMLElement>('[data-join="missing"]');
+  const hints = (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData;
+  const android = isAndroid(navigator.userAgent, hints?.platform);
+  let open: HTMLAnchorElement | null = null;
+
+  function show(code: string | null) {
+    if (!android) {
+      if (elsewhere) elsewhere.hidden = false;
+      return;
+    }
+    if (!code) {
+      if (missing && !open) missing.hidden = false;
+      return;
+    }
+    if (missing) missing.hidden = true;
+    if (!open) {
+      open = document.createElement('a');
+      open.className = 'btn btn-primary btn-lg';
+      open.textContent = 'Open in Lucento';
+      actions?.prepend(open);
+    }
+    open.href = openInLucento(code);
+  }
+
+  show(inviteCode(location.hash));
+  // Opening another invitation in this tab changes only the fragment. Anything else there (the skip link's #main)
+  // leaves the button as it is.
+  window.addEventListener('hashchange', () => {
+    const code = inviteCode(location.hash);
+    if (code) show(code);
+  });
+</script>

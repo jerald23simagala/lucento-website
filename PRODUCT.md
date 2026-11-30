@@ -110,7 +110,8 @@ Privacy (Privacy Policy 2026-11-17, `feature/legal/LegalDocuments.kt`; re-read i
 
 Pages that must survive any redesign: `/privacy` and `/terms` (generated from lucento-android by
 `tools/legal/export_legal.py`; never hand-edit `legal.ts`), `/delete-account` (a Google Play requirement), `/auth/*`,
-`/api/*`, `robots.txt`, the sitemap, and the redirects (`/pricing` → `/#pricing`, `/demo` and `/how-to` → `/`).
+`/join` (Lucento Shared invitations: the app's QR codes and links point at `/join#<code>`), `/api/*`, `robots.txt`, the
+sitemap, and the redirects (`/pricing` → `/#pricing`, `/demo` and `/how-to` → `/`).
 
 Owner content decisions (2026-11-08) that stand until the owner changes them: real app screens only, never invented
 UI; a replica of app UI uses the app's strings and figures and says it is one; show what Lucento does, not every
