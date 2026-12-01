@@ -1,9 +1,10 @@
 ---
 /**
  * The Google Play call to action. Until the listing is public (site.playListed, owner decision 2026-11-08) it is a
- * status, not a link: "Coming soon to Google Play". The day playListed is true it becomes the download link. Before
- * launch, swap this styling for Google's official "Get it on Google Play" badge artwork, which its brand rules require
- * for store links.
+ * status, not a link: "Coming soon to Google Play". From launch day it is Google's official "Get it on Google Play"
+ * badge, linked to the listing, as Google Play's badge guidelines require for store links: Google's own artwork
+ * (public/badges, from play.google.com/intl/en_us/badges), unaltered, never under 28 px tall, with the clear space of a
+ * quarter of its height that the file carries around it (styles: `.play.is-badge`).
  */
 import { site } from '../../data/site';
 
@@ -17,12 +18,8 @@ const mark = `<svg viewBox="0 0 26 28" aria-hidden="true" focusable="false"><pat
 
 {
   site.playListed ? (
-    <a class:list={['play', compact && 'is-compact']} href={site.playUrl}>
-      <Fragment set:html={mark} />
-      <span>
-        <small>Get it on</small>
-        <b>Google Play</b>
-      </span>
+    <a class:list={['play', 'is-badge', compact && 'is-compact']} href={site.playUrl}>
+      <img src="/badges/get-it-on-google-play-en.png" width="646" height="250" alt="Get it on Google Play" decoding="async" />
     </a>
   ) : (
     <p class:list={['play', 'is-soon', compact && 'is-compact']}>

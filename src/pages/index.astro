@@ -560,7 +560,9 @@ const jsonLd = [
   <!-- 06 · Final call to action -->
   <section class="finale theme-night" aria-labelledby="h-finale">
     <div class="wrap finale-inner">
-      <h2 id="h-finale" class="display">Coming soon <span class="accent">to Google Play.</span></h2>
+      <h2 id="h-finale" class="display">
+        {site.playListed ? <>Get Lucento <span class="accent">on Google Play.</span></> : <>Coming soon <span class="accent">to Google Play.</span></>}
+      </h2>
       <p class="lede">Free to start, with no account and no bank login. Pro when you want more.</p>
       <div class="hero-actions">
         <PlayCta />
