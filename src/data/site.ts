@@ -5,10 +5,10 @@ export const site = {
   packageName: 'com.lucento.app',
   playUrl: 'https://play.google.com/store/apps/details?id=com.lucento.app',
   /**
-   * Set to true on the day the Google Play listing is public. Until then the site says "coming soon" and never links
-   * to a store page that doesn't exist yet.
+   * True from launch day, when the Google Play listing is public: Google's official badge, linked. While false the site
+   * says "coming soon" and never links to a store page that doesn't exist yet.
    */
-  playListed: false,
+  playListed: true,
   /** Google Play's own subscription page for Lucento: where a subscription is cancelled. */
   manageSubscriptionsUrl: 'https://play.google.com/store/account/subscriptions?package=com.lucento.app',
   /**
