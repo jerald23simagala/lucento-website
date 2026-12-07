@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 // The built site with the headers Vercel serves (scripts/serve-static.mjs): security audit F-09.
-const PAGES = ['/', '/privacy', '/terms', '/delete-account', '/auth/confirmed', '/join', '/no-such-page'];
+const PAGES = ['/', '/privacy', '/terms', '/delete-account', '/auth/confirmed', '/join', '/no-such-page', '/loan-calculator/', '/budget-calculator/', '/shared-budget-app/'];
 
 test.describe('built site: security headers and content security policy', () => {
   for (const path of PAGES) {
@@ -24,6 +24,15 @@ test.describe('built site: security headers and content security policy', () => 
       for (const m of media) expect(m).toBe('all');
     });
   }
+
+  test('the calculators still work out figures under the policy', async ({ page }) => {
+    await page.goto('/loan-calculator/');
+    await page.getByLabel('Interest rate a year').fill('0');
+    await expect(page.locator('.calc-result [data-out="payment"]')).toHaveText('₱8,333.34');
+    await page.goto('/budget-calculator/');
+    await page.getByLabel('Take-home pay a month').fill('10,000');
+    await expect(page.locator('.calc-result [data-out="needs"]')).toHaveText('₱5,000.00');
+  });
 
   test('a script injected into the page is refused', async ({ page }) => {
     await page.goto('/');

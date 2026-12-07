@@ -131,6 +131,8 @@ export const foreignWallets = [
 ] as const;
 /** Net worth in pesos once those wallets join the demo month (mc-home, mc-rows): ₱232,350.10 plus the three. */
 export const netWorthWithForeign = 42_833_810;
+/** The demo month's peso wallets, cards and loans: shown as its own row so the ledger visibly adds up (critic r3 P1-1). */
+export const pesoNetWorth = netWorthWithForeign - foreignWallets.reduce((sum, w) => sum + w.pesoMinor, 0);
 
 export interface FaqGroup {
   title: string;
@@ -143,7 +145,7 @@ export const faq: FaqGroup[] = [
     items: [
       {
         q: 'Does Lucento work offline?',
-        a: 'Yes. Recording, budgets, wallets, debts, goals, schedules, Insights and Ask Lucento’s answers all run on your phone with no internet and no account. Only sign-in, cloud sync, Lucento Shared and the Gemini features need a connection. Exchange rates are fetched online when something is recorded in another currency (offline, you type the rate), and the first “Scan pages” has Google Play services download the document scanner.',
+        a: 'Yes. Recording, budgets, wallets, debts, goals, schedules, Insights and Ask Lucento’s answers all run on your phone with no internet and no account. Only sign-in, cloud sync, Lucento Shared, the Gemini features and online voice (off until you turn it on) need a connection. Exchange rates are fetched online when something is recorded in another currency (offline, you type the rate), and the first “Scan pages” has Google Play services download the document scanner.',
       },
       {
         q: 'Do I need an account?',

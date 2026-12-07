@@ -30,9 +30,14 @@ interface Props {
    * Pages whose content still uses the app's own palette (the reading pages' components): src/styles/tokens.css, scoped to the page content so it never reaches the header or footer.
    */
   appTokens?: boolean;
+  /**
+   * Pages with a form people type into for a while (the calculators): the on-screen keyboard shrinks the page instead
+   * of covering it, so what rides along the bottom (the calculators' one-line result) stays above the keyboard.
+   */
+  resizesContent?: boolean;
 }
 
-const { title, description, noindex = false, noCanonical = false, jsonLd = [], css = '', appTokens = false } = Astro.props;
+const { title, description, noindex = false, noCanonical = false, jsonLd = [], css = '', appTokens = false, resizesContent = false } = Astro.props;
 const canonical = Astro.site && !noCanonical ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 // Link previews need an absolute address; the site's canonical host is used when SITE_URL isn't set.
 const ogImage = new URL('/og-lucento.png', Astro.site ?? 'https://www.lucentoapp.com').href;
@@ -68,7 +73,7 @@ const inlineCss =
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content={resizesContent ? 'width=device-width, initial-scale=1, interactive-widget=resizes-content' : 'width=device-width, initial-scale=1'} />
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}

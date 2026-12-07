@@ -1,0 +1,131 @@
+---
+/**
+ * Guide: wallets in several currencies (Pro; owner, 2026-12-06). Facts: the homepage's Multicurrency wallets dialog and
+ * FAQ, lucento-android docs/MULTICURRENCY.md and docs/CALCULATIONS.md "Exchange rates" (average method, FX gains and
+ * losses, the main currency chosen once and locked, rates fetched with two codes and a date). The ledger shows the
+ * demo month's wallets and the app's own conversions (src/data/content.ts).
+ */
+import GuidePage from '../components/site/GuidePage.astro';
+import Phone from '../components/site/Phone.astro';
+import { foreignWallets, netWorthWithForeign, pesoNetWorth } from '../data/content';
+import { formatMinor } from '../lib/money';
+import type { Faq } from '../data/guides';
+
+const peso = (minor: number) => formatMinor(minor);
+
+const faq: Faq[] = [
+  {
+    q: 'Is multicurrency free?',
+    a: 'Wallets in other currencies are part of Pro. On Free, every wallet uses your main currency.',
+  },
+  {
+    q: 'How does Lucento convert between currencies?',
+    a: 'Each movement in another currency is valued at its own day’s rate, and the wallet carries the average. Its balance in your main currency is that average, so totals don’t swing with every rate change, and when money leaves at a different rate the difference is recorded as an FX gain or loss.',
+  },
+  {
+    q: 'Where do the rates come from, and what is sent?',
+    a: 'From public exchange-rate services, fetched only when you record something in another currency. Only two currency codes and a date are sent, never an amount. You can switch online rates off in Settings › Money and type rates yourself.',
+  },
+  {
+    q: 'Can I change my main currency later?',
+    a: 'No. Your main currency is chosen when you start and stays fixed, so your history, budgets and totals always add up in one currency.',
+  },
+  {
+    q: 'Does it work offline?',
+    a: 'Yes. With no connection, type the rate yourself. Lucento keeps the rate you chose and never quietly replaces it later.',
+  },
+  {
+    q: 'Where do I see FX gains and losses?',
+    a: 'In Insights. A gain or loss appears when money leaves a foreign wallet at a different rate from the one it was carried at; movements that follow the wallet’s average never make one.',
+  },
+];
+---
+
+<GuidePage
+  title="Multi-currency budget and expense tracker | Lucento"
+  description="Keep wallets in dollars, euros, dirhams or yen beside your main currency. Lucento values each at its own rate, so net worth, budgets and insights add up in one total."
+  crumb="Multi-currency budget app"
+  eyebrow="Multicurrency wallets"
+  pro
+  h1="Money in more than one currency,"
+  h1Accent="added up in one."
+  lede="Keep dollars, dirhams and yen in their own wallets. Each shows its own balance and what it’s worth in your main currency, so your net worth, budgets and insights all add up in one place."
+  facts={['Dollars, dirhams, yen and more', 'No amounts sent for rates', 'Works offline']}
+  faq={faq}
+  faqTitle="Questions about currencies and rates."
+  closing="Free to start in one currency; wallets in other currencies are part of Pro."
+  preload="mc-rows"
+>
+  <div slot="art" class="feature-art">
+    <Phone file="mc-rows" treatment="lift" lifts={[[0.05, 0.018, 0.9, 0.2], [0.05, 0.83, 0.9, 0.0685]]} max={560} eager alt="The Wallets list with wallets in three currencies: net worth ₱428,338.10 at the top, and Dollar savings $1,850.00 ≈ ₱106,930.00 raised out of the list." sizes="(min-width: 40em) 290px, 64vw" />
+  </div>
+
+  <section class="band theme-night" aria-labelledby="h-ledger">
+    <div class="wrap fx-grid guide-fx">
+      <div class="stack">
+        <p class="eyebrow">One total</p>
+        <h2 id="h-ledger">Every wallet in its own currency. Your net worth in yours.</h2>
+        <p class="lede">Each foreign wallet keeps its own balance and shows what it’s worth in your main currency, at the rate it was carried at.</p>
+      </div>
+      <div>
+        <ul class="fx-ledger">
+          {
+            foreignWallets.map((w) => (
+              <li>
+                <span class="fx-code" aria-hidden="true">{w.currency}</span>
+                <span class="fx-name">{w.name}<small>{w.kind} · {w.currency}</small></span>
+                <span class="fx-value">
+                  <span class="fx-own">{formatMinor(w.minor, { currency: w.currency })}</span>
+                  <span class="fx-peso">≈ <b>{peso(w.pesoMinor)}</b> at {w.currency === 'JPY' ? `¥1 = ₱${w.rate}` : `1 ${w.currency} = ₱${w.rate}`}</span>
+                </span>
+              </li>
+            ))
+          }
+          <li class="fx-home">
+            <span class="fx-code" aria-hidden="true">PHP</span>
+            <span class="fx-name">Peso wallets, cards and loans<small>Everything else · PHP</small></span>
+            <span class="fx-value"><span class="fx-own">{peso(pesoNetWorth)}</span></span>
+          </li>
+        </ul>
+        <p class="fx-total"><span class="muted">Net worth, all in pesos</span> <b>{peso(netWorthWithForeign)}</b></p>
+        <p class="fine">Balances and rates from Lucento’s demo month, not today’s rates.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="h-how">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How it adds up</p>
+        <h2 id="h-how">Each wallet keeps the rates it was given.</h2>
+      </div>
+      <ul class="points">
+        <li>
+          <h3 class="title">Valued at its own rate</h3>
+          <p>Each movement is valued at its day’s rate and the wallet carries the average. What leaves at a different rate becomes an FX gain or loss in Insights. Rates are kept as exact decimals, never approximated.</p>
+        </li>
+        <li>
+          <h3 class="title">Rates without your money</h3>
+          <p>Rates come from public exchange-rate services. Only two currency codes and a date are sent, never an amount; turn it off in Settings › Money. The <a href="/privacy">privacy policy</a> has the details.</p>
+        </li>
+        <li>
+          <h3 class="title">Works offline too</h3>
+          <p>No connection? Type the rate yourself. Lucento keeps what you chose and never silently replaces it later.</p>
+        </li>
+        <li>
+          <h3 class="title">One main currency</h3>
+          <p>Chosen when you start and fixed from then on, so budgets, Insights and your history never jump between currencies.</p>
+        </li>
+      </ul>
+      <div class="guide-for">
+        <h3 class="title">Made for money that crosses borders</h3>
+        <ul class="ticks">
+          <li>Pay earned abroad and sent home</li>
+          <li>Freelance income in dollars or euros</li>
+          <li>Savings or bank accounts in another country</li>
+          <li>Travel money left over after a trip</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</GuidePage>

@@ -1,0 +1,104 @@
+---
+/**
+ * Guide: scanning receipts and statements (owner, 2026-12-06). Facts: lucento-android docs/CAPTURE.md "Scanning" and
+ * docs/SCAN.md (read on the phone, never presented as AI; Smarter reading never reads scans), the Privacy Policy's
+ * "Scanning documents" (the homepage's privacy row, word for word). Screens: the 2026-12-02 capture run on main
+ * c5aa9d7 (the 0.5.22 app), API 35, peso demo, dark Sunrise (Downloads/lucento-captures-q1 receipt-rows,
+ * statement-rows), cropped by lucento-studio qa/crop-screen.mjs; dialog sizes only (400/560).
+ */
+import GuidePage from '../components/site/GuidePage.astro';
+import Phone from '../components/site/Phone.astro';
+import type { Faq } from '../data/guides';
+
+const faq: Faq[] = [
+  {
+    q: 'Is scanning free?',
+    a: 'Yes. Scanning receipts, bills and statements is part of the free plan, as are typing and speaking, with unlimited history.',
+  },
+  {
+    q: 'Are my receipts uploaded anywhere?',
+    a: 'No. They’re read on your phone and never uploaded. Google’s scanning tools may send Google technical diagnostics, never the images or the text, and Smarter reading, the optional Gemini feature, never reads scans.',
+  },
+  {
+    q: 'Does it record every item on the receipt?',
+    a: 'No, on purpose: a receipt is one payment, so it becomes one expense for the total. Lucento still reads the items and tells you when they don’t add up to the total.',
+  },
+  {
+    q: 'Can it read bank, card and e-wallet statements?',
+    a: 'Yes. A statement, or a screenshot of an app’s transaction list, becomes one row per transaction in the account it belongs to. Lines you’ve already saved are held back, with Add anyway if you want them, and the reply puts the statement’s balance beside Lucento’s.',
+  },
+  {
+    q: 'What if it reads something wrong?',
+    a: 'Change it before you save. Every value is a suggestion: the amount, date, wallet and category can all be edited in the row, and nothing is saved until you tap Save. Nothing you saved before is ever changed by a scan.',
+  },
+  {
+    q: 'Which receipts does it understand?',
+    a: 'Receipts from the Philippines, the United States or anywhere else: it knows how receipts label their total in 20 languages, and reads tips, refunds and the date on the bill.',
+  },
+];
+---
+
+<GuidePage
+  title="Receipt scanner for expenses, read on your phone | Lucento"
+  description="Scan receipts, bills and bank statements with Lucento for Android. They’re read on your phone into rows you check before saving: amount, date, shop and category."
+  crumb="Receipt scanner"
+  eyebrow="Scan receipts and statements"
+  h1="Scan a receipt."
+  h1Accent="The expense is ready to check."
+  lede="Photograph a receipt, a bill or a bank statement, or import a PDF. Lucento reads it on your phone and fills in the rows: the amount, the date, where you paid and the category. Nothing is saved until you’ve checked it."
+  facts={['Read on your phone', 'Free plan', 'No bank login']}
+  faq={faq}
+  faqTitle="Questions about scanning."
+  closing="Free to start. Every scanned row waits for your check before it’s saved."
+  preload="f-scan-receipt"
+>
+  <div slot="art" class="feature-art is-pair">
+    <Phone file="f-scan-receipt" treatment="angle" max={560} eager alt="Add transactions after a scanned receipt. Lucento replies: “Read as one receipt: one payment for the “Total” line, not each item.” One row is ready to check: Corner Market, −₱897.50, an expense under Groceries from the Everyday bank, dated today." sizes="(min-width: 40em) 250px, 64vw" />
+    <Phone file="f-scan-statement" treatment="window" max={560} alt="A scanned bank statement. Lucento replies: “Read as a statement: 15 transactions, Oct 1 – Oct 29, each its own row. Money in and out matches the running balance.” Eleven rows to add, starting with an Electric bill −₱2,034.00 under Electricity and a Haircut −₱300.00 under Personal care." sizes="(min-width: 40em) 250px, 40vw" />
+  </div>
+
+  <section class="band" aria-labelledby="h-reads">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">What it reads</p>
+        <h2 id="h-reads">One receipt, one payment. One statement, every line.</h2>
+        <p class="lede">Lucento tells a receipt from a statement, and says what it read before you save anything.</p>
+      </div>
+      <ul class="points is-3">
+        <li>
+          <h3 class="title">Receipts and bills</h3>
+          <p>One expense for the total, never one per item, dated by the bill and named for the business you paid rather than the payment app in between. If you’ve paid there before, it uses your usual category.</p>
+        </li>
+        <li>
+          <h3 class="title">Statements and transaction lists</h3>
+          <p>One row for each transaction, in the account the statement belongs to. Card payments and ATM withdrawals are transfers, so nothing counts as spending twice.</p>
+        </li>
+        <li>
+          <h3 class="title">Checked against what you saved</h3>
+          <p>Lines you already recorded are held back, with Add anyway if you want them. Near matches and lines printed twice are marked, and you see the statement’s balance beside Lucento’s.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band-haze" aria-labelledby="h-ways">
+    <div class="wrap detail guide-detail guide-top">
+      <div class="detail-copy">
+        <p class="eyebrow">Four ways in</p>
+        <h2 id="h-ways">From paper, a photo or a PDF.</h2>
+        <ul class="ticks">
+          <li><b>Scan pages:</b> several pages at once, flattened, straightened and cleaned</li>
+          <li><b>Take a photo:</b> with your phone’s camera</li>
+          <li><b>Choose images:</b> up to 10 photos or screenshots, read as one scan</li>
+          <li><b>Import a PDF:</b> up to 20 pages. Where your phone can open a password-protected PDF, Lucento asks for the password once and never keeps it; where it can’t, it says how to save an unlocked copy</li>
+        </ul>
+      </div>
+      <div class="detail-copy">
+        <p class="eyebrow">Read on your phone</p>
+        <h2>Your receipts stay with you.</h2>
+        <p>Photos, scans and PDFs are read on your phone and never uploaded. ML Kit and Google’s document and code scanners may send Google technical diagnostics, such as your phone model, versions, how long a scan took and error codes, never the images or the text. The first “Scan pages” has Google Play services download that scanner.</p>
+        <p class="muted">Smarter reading, the optional Gemini feature, never reads scans. The <a href="/privacy">privacy policy</a> has every detail.</p>
+      </div>
+    </div>
+  </section>
+</GuidePage>

@@ -1,6 +1,10 @@
 ---
 import Lockup from './Lockup.astro';
 import { site } from '../../data/site';
+import { guides, tools } from '../../data/guides';
+
+/** The page being shown, so its own footer link says so (aria-current). */
+const here = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 
 const groups = [
   {
@@ -11,6 +15,14 @@ const groups = [
       { href: '/#pricing', label: 'Pricing' },
       { href: '/#faq', label: 'FAQ' },
     ],
+  },
+  {
+    title: 'Guides',
+    links: guides.map((g) => ({ href: g.href, label: g.name })),
+  },
+  {
+    title: 'Free tools',
+    links: tools.map((g) => ({ href: g.href, label: g.name })),
   },
   {
     title: 'Your data',
@@ -45,10 +57,16 @@ const groups = [
                   <li>
                     <a
                       href={link.href}
+                      aria-current={link.href === here ? 'page' : undefined}
                       class:list={[link.href.startsWith('mailto:') && 'email']}
                       rel={link.href.startsWith('https://') ? 'me noopener' : undefined}
                     >
-                      {link.label}
+                      {/* An address breaks only before its "@", never mid-word (critic r3 P2-2); one span, since the link is a flex box. */}
+                      {link.href.startsWith('mailto:') && link.label.includes('@') ? (
+                        <span>{link.label.slice(0, link.label.indexOf('@'))}<wbr />{link.label.slice(link.label.indexOf('@'))}</span>
+                      ) : (
+                        link.label
+                      )}
                     </a>
                   </li>
                 ))}

@@ -1,0 +1,101 @@
+---
+/**
+ * Guide: tracking loans and cards (owner, 2026-12-06). Facts: the homepage's Debts and loans dialog and lucento-android
+ * docs/CALCULATIONS.md "Debt rules" and "Debt terms" (suggested amortization; the person enters the interest from the
+ * statement; repayments are transfers; a new loan's money received and the lender's charges as Loan fees, 0.5.21).
+ * The example figures are worked out at build time by the calculator's own code (src/lib/loan.ts).
+ */
+import GuidePage from '../components/site/GuidePage.astro';
+import Phone from '../components/site/Phone.astro';
+import { loanPlan } from '../lib/loan';
+import { formatMinor } from '../lib/money';
+import type { Faq } from '../data/guides';
+
+const example = loanPlan(30_000_000n, 36, 1_200, 2)!;
+const peso = (minor: bigint) => formatMinor(Number(minor));
+const arrow = `<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>`;
+
+const faq: Faq[] = [
+  {
+    q: 'How does Lucento work out the monthly payment?',
+    a: 'With the standard formula for a loan repaid in equal monthly installments, from the yearly rate and the term. Use the amount it suggests, or type the one in your contract. The loan calculator on this site uses the same formula.',
+  },
+  {
+    q: 'Does Lucento split each payment into principal and interest?',
+    a: 'You enter the interest from your statement when you mark a payment paid; Lucento records it as spending and takes the rest off the loan. It doesn’t guess the split, because lenders work interest out in their own ways.',
+  },
+  {
+    q: 'Can I track credit cards?',
+    a: 'Yes. A card has its credit limit, statement day and due day, and Lucento shows what’s due. Paying the card is a transfer from the account you pay with, so your spending is counted once, when you use the card.',
+  },
+  {
+    q: 'Can I track money I lent to someone?',
+    a: 'Yes, with Pro. Money owed to you works like a loan in reverse: its installments go on your schedule as collections, and each one you receive brings the balance down.',
+  },
+  {
+    q: 'How many loans can I track for free?',
+    a: 'Two cards or loans on Free, and as many as you need with Pro. The limit only applies to adding new ones; what you already have stays yours.',
+  },
+  {
+    q: 'Will Lucento remind me before a payment is due?',
+    a: 'Payments due this week are listed in the bell on Home, and overdue ones are flagged. Lucento doesn’t send notifications yet.',
+  },
+];
+---
+
+<GuidePage
+  title="Loan tracker app: installments, interest and payoff | Lucento"
+  description="Track loans and credit cards in Lucento for Android: a suggested monthly amortization, installments paid, interest from your statements and payments on schedule."
+  crumb="Loan tracker"
+  eyebrow="Debts and loans"
+  h1="Track every loan"
+  h1Accent="to the last installment."
+  lede="Add a loan with its yearly rate and term, and Lucento suggests the monthly amortization; use it or type your own. Give it a reminder date and the payments join your schedule, already filled in, until the last one."
+  facts={['2 cards or loans free', 'Interest from your statement', 'Works offline']}
+  faq={faq}
+  faqTitle="Questions about tracking a loan."
+  closing="Free to start: every loan, and every installment to the last one."
+  preload="f-loan"
+>
+  <div slot="art" class="feature-art">
+    <Phone file="f-loan" treatment="focus" region={[0.05, 0.075, 0.9, 0.205]} max={560} eager alt="A car loan in Lucento at 24% a year: ₱108,000.00 remaining, 3 of 24 installments paid." sizes="(min-width: 40em) 290px, 64vw" />
+  </div>
+
+  <section class="band" aria-labelledby="h-honest">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">Honest debt math</p>
+        <h2 id="h-honest">What you owe, always in sight.</h2>
+      </div>
+      <ul class="points">
+        <li>
+          <h3 class="title">A suggested amortization</h3>
+          <p>From the yearly rate and the term, exact to the centavo or cent, and applied only if you choose. Your contract’s figure is just as welcome.</p>
+        </li>
+        <li>
+          <h3 class="title">Interest where it belongs</h3>
+          <p>When you mark a payment paid, you enter the interest from your statement. It’s recorded as spending, the rest comes off the loan, and repayments never count as spending twice.</p>
+        </li>
+        <li>
+          <h3 class="title">Progress in plain words</h3>
+          <p>“3 of 24 installments paid”, what’s left, and the loan’s yearly rate on its card. Debts sit beside your accounts, so your net worth is always what you own minus what you owe.</p>
+        </li>
+        <li>
+          <h3 class="title">The money you actually received</h3>
+          <p>Adding a new loan, record where the money went and what the lender kept: the charges are recorded as Loan fees, and the account shows what really arrived.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band-haze" aria-labelledby="h-try">
+    <div class="wrap guide-cta">
+      <div class="stack">
+        <p class="eyebrow">Before you borrow</p>
+        <h2 id="h-try">Try the numbers first.</h2>
+        <p class="lede">{peso(30_000_000n)} at 12% a year over 36 months costs {peso(example.payment)} a month, and {peso(example.totalInterest)} in interest altogether. See any loan the same way, month by month.</p>
+      </div>
+      <a class="btn btn-primary btn-lg" href="/loan-calculator/">Open the loan calculator <Fragment set:html={arrow} /></a>
+    </div>
+  </section>
+</GuidePage>
