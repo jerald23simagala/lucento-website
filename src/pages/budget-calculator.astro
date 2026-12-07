@@ -1,0 +1,222 @@
+---
+/**
+ * Free tool: the 50/30/20 budget calculator (owner, 2026-12-06). Integer minor units only (src/lib/budget-split.ts:
+ * the parts always add up to the pay). How it becomes a Lucento budget follows lucento-android docs/CALCULATIONS.md
+ * (the budget is the sum of category amounts; transfers to savings and loan repayments are never spending; Safe to
+ * spend per day). The example is worked out at build time; the script recalculates in the browser and sends nothing.
+ */
+import GuidePage from '../components/site/GuidePage.astro';
+import Phone from '../components/site/Phone.astro';
+import { splitByPercent } from '../lib/budget-split';
+import { calculatorCurrencies } from '../lib/amount-input';
+import { formatMinor } from '../lib/money';
+import type { Faq } from '../data/guides';
+
+const PAY = 2_500_000n;
+const parts = [
+  { key: 'needs', name: 'Needs', percent: 50, examples: 'Rent or housing, utilities, groceries, transport, insurance, and the minimum on loans and cards' },
+  { key: 'wants', name: 'Wants', percent: 30, examples: 'Eating out, shopping, subscriptions, hobbies, trips and treats' },
+  { key: 'savings', name: 'Savings and debt', percent: 20, examples: 'An emergency fund, savings goals, investments, and paying more than the minimum on what you owe' },
+] as const;
+const example = splitByPercent(PAY, parts.map((p) => p.percent));
+const peso = (minor: bigint) => formatMinor(Number(minor));
+const arrow = `<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>`;
+
+const faq: Faq[] = [
+  {
+    q: 'What is the 50/30/20 rule?',
+    a: 'A simple starting split for your take-home pay: 50% for needs, 30% for wants, and 20% for savings and paying down debt. It’s a guide to start from, not a rule to keep exactly.',
+  },
+  {
+    q: 'Should I use my gross pay or my take-home pay?',
+    a: 'Take-home pay: what reaches your account after tax and deductions. That’s the money you actually have to budget.',
+  },
+  {
+    q: 'What if my needs take more than 50%?',
+    a: 'That’s common, especially where rent is high. Set the percentages to match your real month, such as 60/20/20, then look at which wants are easiest to trim.',
+  },
+  {
+    q: 'Where do loan and credit card payments go?',
+    a: 'The minimum payments are needs. Anything above the minimum belongs with savings, because it shrinks what you owe.',
+  },
+  {
+    q: 'Is anything I type sent anywhere?',
+    a: 'No. The calculator works in your browser and sends nothing, and this site uses no analytics and no cookies.',
+  },
+];
+
+const webApp = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: '50/30/20 budget calculator by Lucento',
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Any',
+  browserRequirements: 'Requires JavaScript',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'PHP' },
+};
+---
+
+<GuidePage
+  title="50/30/20 budget calculator for your monthly pay | Lucento"
+  description="Split your monthly take-home pay into needs, wants and savings with the 50/30/20 rule, or your own percentages, then turn it into a budget in Lucento. Free."
+  crumb="Budget calculator"
+  eyebrow="Free tool"
+  h1="Budget calculator:"
+  h1Accent="split your pay 50/30/20."
+  lede="Type your monthly take-home pay to split it into needs, wants, and savings and debt: 50/30/20, or percentages of your own."
+  faq={faq}
+  tool
+  faqTitle="Questions about the 50/30/20 split."
+  closing="Free to start: give each category its share, and see what’s safe to spend each day."
+  jsonLd={[webApp]}
+>
+  <section class="band calc-band" aria-labelledby="h-calc">
+    <div class="wrap">
+      <h2 id="h-calc" class="sr-only">Your split</h2>
+      <div class="calc" data-split-calc>
+        <form class="calc-form" novalidate>
+          <div class="field">
+            <label for="split-pay">Take-home pay a month</label>
+            <div class="input-row">
+              <select id="split-currency" class="select" aria-label="Currency">
+                {calculatorCurrencies.map((c) => <option value={c.code} selected={c.code === 'PHP'}>{c.code}</option>)}
+              </select>
+              <input id="split-pay" class="input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" enterkeyhint="next" value="25,000" aria-describedby="split-pay-error" />
+            </div>
+            <p class="field-error" id="split-pay-error" hidden></p>
+          </div>
+          <fieldset class="field split-fields">
+            <legend>Your split</legend>
+            <div class="split-inputs">
+              {parts.map((p) => (
+                <div class="split-input">
+                  <label for={`split-${p.key}`}>{p.name}</label>
+                  <div class="input-row">
+                    <input id={`split-${p.key}`} class="input" type="text" inputmode="numeric" autocomplete="off" value={String(p.percent)} aria-describedby="split-sum" />
+                    <span class="input-unit" aria-hidden="true">%</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p class="field-hint" id="split-sum" data-out="sum">Whole percentages that add up to 100.</p>
+          </fieldset>
+          <p class="calc-nojs fine">This calculator needs JavaScript. The figures show an example: {peso(PAY)} a month.</p>
+          <p class="calc-peek is-split theme-night" data-peek hidden aria-hidden="true">
+            {parts.map((p, i) => <span class="peek-part"><span>{p.key === 'savings' ? 'Savings' : p.name}</span> <b data-out={`peek-${p.key}`}>{peso(example[i])}</b></span>)}
+          </p>
+        </form>
+
+        <div class="calc-result theme-night">
+          <p class="calc-label">Each month</p>
+          <ol class="split-result" data-figures>
+            {parts.map((p, i) => (
+              <li>
+                <span class="split-head"><span class="split-name">{p.name}</span> <span class="split-pct" data-out={`${p.key}-pct`}>{p.percent}%</span></span>
+                <b class="split-amount" data-out={p.key}>{peso(example[i])}</b>
+                <span class="split-eg">{p.examples}</span>
+              </li>
+            ))}
+          </ol>
+          <p class="calc-error" data-out="error" hidden></p>
+          <p class="sr-only" aria-live="polite" data-status></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band theme-night" aria-labelledby="h-lucento">
+    <div class="wrap detail guide-detail">
+      <div class="detail-copy">
+        <p class="eyebrow">Then, in Lucento</p>
+        <h2 id="h-lucento">Turn the split into a budget you can keep.</h2>
+        <p class="lede">In Lucento, your budget is the amounts you give each spending category, and the total is simply their sum. Share your needs and wants out across categories like Rent, Groceries and Transport, and Lucento shows what’s left in each.</p>
+        <ul class="ticks">
+          <li>Bills due are set aside before it tells you what’s safe to spend, with a figure for each day</li>
+          <li>Savings aren’t spending: moving money to a savings wallet is a transfer, and a goal shows the pace that gets you there</li>
+          <li>Paying down a loan is a transfer too; only its interest counts as spending</li>
+        </ul>
+        <a class="link-arrow" href="/bill-tracker/">How bills come off before you spend <Fragment set:html={arrow} /></a>
+      </div>
+      <div class="detail-art">
+        <Phone file="s-budget" treatment="lift" lifts={[[0.04, 0.165, 0.92, 0.33], [0.04, 0.705, 0.92, 0.115]]} max={560} alt="The Budget screen for November 2026: ₱7,979.90 spent of a ₱25,900.00 budget, 31% spent with 26% of the month gone, marked On track; ₱2,270.20 safe to spend, ₱98.70 a day for 23 days, limited by what’s left of the budget after the bills still to come." sizes="(min-width: 56em) 270px, 64vw" />
+      </div>
+    </div>
+  </section>
+</GuidePage>
+
+<script>
+  import { parsePercent, splitByPercent } from '../lib/budget-split';
+  import { parseAmount, digitsOf } from '../lib/amount-input';
+  import { amountMessage, ridingResult } from '../lib/calc-ui';
+  import { formatMinor } from '../lib/money';
+
+  const root = document.querySelector<HTMLElement>('[data-split-calc]');
+  if (root) {
+    const keys = ['needs', 'wants', 'savings'] as const;
+    const pay = document.querySelector<HTMLInputElement>('#split-pay')!;
+    const currency = document.querySelector<HTMLSelectElement>('#split-currency')!;
+    const inputs = keys.map((k) => document.querySelector<HTMLInputElement>(`#split-${k}`)!);
+    const out = (name: string) => root.querySelector<HTMLElement>(`[data-out="${name}"]`)!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const payError = document.querySelector<HTMLElement>('#split-pay-error')!;
+    const peek = root.querySelector<HTMLElement>('[data-peek]')!;
+    const figures = [...root.querySelectorAll<HTMLElement>('[data-figures]')];
+
+    let announce = 0;
+    const say = (text: string) => {
+      window.clearTimeout(announce);
+      announce = window.setTimeout(() => {
+        status.textContent = text;
+      }, 800);
+    };
+    // speak: false for the first fill, so a screen reader isn't told a result nobody asked for (critic r1 P1-5).
+    const update = (speak = true) => {
+      const code = currency.value;
+      const digits = digitsOf(code);
+      const a = parseAmount(pay.value, digits, code);
+      payError.hidden = a.ok;
+      payError.textContent = amountMessage(a, code, 'Enter your take-home pay.', '25,000') ?? '';
+      pay.setAttribute('aria-invalid', String(!a.ok));
+
+      const percents = inputs.map((input) => parsePercent(input.value));
+      const valid = percents.every((p): p is number => p !== null);
+      const sum = valid ? percents.reduce((x, y) => x + y, 0) : null;
+      // A wrong total is all three fields' problem, so all three are marked (critic r1 P1-5, P2-6).
+      inputs.forEach((input, i) => input.setAttribute('aria-invalid', String(percents[i] === null || (valid && sum !== 100))));
+      const sumNote = out('sum');
+      sumNote.textContent = !valid ? 'Use whole percentages from 0 to 100.' : sum === 100 ? 'Adds up to 100%.' : `Make these add up to 100% (now ${sum}%).`;
+      sumNote.classList.toggle('is-error', !valid || sum !== 100);
+
+      const error = out('error');
+      const ok = a.ok && valid && sum === 100;
+      root.classList.toggle('is-stale', !ok);
+      figures.forEach((f) => (ok ? f.removeAttribute('aria-hidden') : f.setAttribute('aria-hidden', 'true')));
+      if (!ok) {
+        error.textContent = 'Fix what’s marked to see your split.';
+        error.hidden = false;
+        if (speak) say(!a.ok ? payError.textContent : sumNote.textContent);
+        return;
+      }
+      const amounts = splitByPercent(a.value, percents);
+      keys.forEach((k, i) => {
+        out(k).textContent = formatMinor(Number(amounts[i]), { currency: code });
+        out(`peek-${k}`).textContent = out(k).textContent;
+        out(`${k}-pct`).textContent = `${percents[i]}%`;
+      });
+      error.hidden = true;
+      if (speak) say(`Needs ${out('needs').textContent}, wants ${out('wants').textContent}, savings and debt ${out('savings').textContent}.`);
+    };
+
+    [pay, ...inputs].forEach((input) => input.addEventListener('input', () => update()));
+    currency.addEventListener('change', () => update());
+    root.querySelector('form')!.addEventListener('submit', (event) => {
+      event.preventDefault();
+      update();
+    });
+    update(false);
+
+    // Phones: the one-line split rides along the form until the result itself comes into view.
+    ridingResult(root.querySelector('form')!, root.querySelector<HTMLElement>('.calc-result')!, peek);
+  }
+</script>

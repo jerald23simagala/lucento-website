@@ -1,0 +1,113 @@
+---
+/**
+ * Guide: an offline budget app (owner, 2026-12-06). Facts: the homepage's Works offline and Security and privacy
+ * dialogs and FAQ (lucento-android PlanCatalog, LegalDocuments.kt; Privacy Policy 2026-11-26). Every default network
+ * path is named, never an unscoped "nothing leaves your phone" (PRODUCT.md › Privacy).
+ */
+import GuidePage from '../components/site/GuidePage.astro';
+import Phone from '../components/site/Phone.astro';
+import { screens } from '../data/content';
+import type { Faq } from '../data/guides';
+
+const dashboardAlt = screens.find((s) => s.id === 'dashboard')?.alt ?? '';
+
+const faq: Faq[] = [
+  {
+    q: 'Does Lucento need the internet?',
+    a: 'No. Recording, budgets, wallets, debts, goals, schedules, Insights and Ask Lucento’s answers all run on your phone with no connection. You need the internet only to sign in, sync, use Lucento Shared, the Gemini features or online voice (if you turn it on because your phone can’t turn speech into text offline), and to fetch an exchange rate when you record something in another currency (offline, you type the rate). The first “Scan pages” also has Google Play services download the document scanner.',
+  },
+  {
+    q: 'Do I have to create an account?',
+    a: 'No. Lucento works fully without one, from the first time you open it. An account (Google or email) is only for cloud sync, restoring from your account, Lucento Shared and the AI adviser.',
+  },
+  {
+    q: 'What happens to my records if I lose my phone?',
+    a: 'Without an account, your records live on that phone only, so keep a backup file: export one from Settings › Export, backup and restore whenever you like, on every plan, and keep it wherever you like. With Pro and sync on, a new phone can also restore from your account.',
+  },
+  {
+    q: 'Is it safe to keep my finances on my phone?',
+    a: 'Lock Lucento asks for your fingerprint, face or screen lock when you open the app or come back after a minute away. Hide amounts blanks every figure until you unlock again, and Hide in recent apps shows a blank preview when you switch apps and blocks screenshots of Lucento.',
+  },
+  {
+    q: 'Can I use Lucento on two phones?',
+    a: 'Yes. With Pro, sign in and keep sync on, and your phones stay in step; changes made offline go up when you’re back online. On Free, a backup file moves your records from one phone to another.',
+  },
+];
+---
+
+<GuidePage
+  title="Offline budget app for Android, no account needed | Lucento"
+  description="A budget and expense tracker for Android that works offline: record spending, plan your budget and track bills, debts and goals with no account and no bank login."
+  crumb="Offline budget app"
+  eyebrow="Works offline"
+  h1="A budget app that works offline,"
+  h1Accent="with no account needed."
+  lede="Lucento keeps your books on your phone. Record what you spend, plan the month and see what’s safe to spend with no internet, no sign-up and no bank login. Sign in only for the extras that need a connection."
+  facts={['No account needed', 'No bank login', 'Free plan']}
+  faq={faq}
+  faqTitle="Questions about using it offline."
+  closing="Free to start, with no account, no internet and no bank login. Pro when you want more."
+  preload="s-dashboard"
+>
+  <div slot="art" class="feature-art">
+    <Phone file="s-dashboard" treatment="window" max={560} eager alt={dashboardAlt} sizes="(min-width: 40em) 290px, 64vw" />
+  </div>
+
+  <section class="band" aria-labelledby="h-lanes">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">Offline or online: your choice</p>
+        <h2 id="h-lanes">Your phone keeps the books. The cloud is optional.</h2>
+        <p class="lede">Everything you need to run your money works with no account and no connection. The rest waits until you choose it.</p>
+      </div>
+      <div class="lanes">
+        <div class="lane lane-local">
+          <p class="lane-label">On your phone · no account, no internet</p>
+          <ul class="ticks">
+            <li>Recording by typing or scanning, and by speaking where your phone’s speech service works offline</li>
+            <li>Budgets, wallets, debts, goals and schedules</li>
+            <li>Insights and Ask Lucento’s answers</li>
+            <li>Backup files, CSV export and app lock</li>
+          </ul>
+        </div>
+        <div class="lane lane-cloud">
+          <p class="lane-label">When you sign in · only if you choose</p>
+          <ul class="ticks">
+            <li><span>Cloud sync between your phones <span class="pro-tag">Pro</span></span></li>
+            <li><span>Restore from your account on a new phone <span class="pro-tag">Pro</span></span></li>
+            <li><span>Lucento Shared with one partner <span class="pro-tag">Pro</span></span></li>
+            <li>The AI adviser, and Smarter reading with Pro (Gemini)</li>
+          </ul>
+          <p class="fine">Even without an account, a few things reach the network without being turned on: an exchange-rate lookup when you record something in another currency (two currency codes and a date; offline, you type the rate); Google Play’s billing component, which sends Google its own diagnostics; and, when you scan, Google’s tools: the first “Scan pages” has Google Play services download the document scanner, and ML Kit and the scanner may send Google technical diagnostics, never the images or the text. If you buy Pro, the app also checks that purchase with Lucento’s server every few hours while online. Crash reports, usage counts and online voice stay off until you turn them on. The <a href="/privacy">privacy policy</a> lists every path.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-haze" aria-labelledby="h-why">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Why offline</p>
+        <h2 id="h-why">Nothing between you and your numbers.</h2>
+      </div>
+      <ul class="points">
+        <li>
+          <h3 class="title">Start without signing up</h3>
+          <p>Open Lucento, answer a few setup questions, like your currency and the categories you spend in, and start recording. No email, no password, nothing to verify.</p>
+        </li>
+        <li>
+          <h3 class="title">No bank login, ever</h3>
+          <p>You record what happens, by typing, speaking or scanning. Lucento never asks for a bank password or connects to a bank; the logos of more than 400 banks and e-wallets are only pictures inside the app.</p>
+        </li>
+        <li>
+          <h3 class="title">Your entries stay on your phone</h3>
+          <p>What you record is stored on your phone. It goes to Lucento’s cloud only if you sign in and keep sync on, and to Gemini only when you use the AI features. The <a href="/privacy">privacy policy</a> names every case.</p>
+        </li>
+        <li>
+          <h3 class="title">Backups you hold</h3>
+          <p>Export a backup file or a CSV any time, on every plan. Restoring shows a preview first, then merges the file with what’s on the phone or replaces it.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+</GuidePage>

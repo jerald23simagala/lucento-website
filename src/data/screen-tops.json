@@ -15,6 +15,14 @@
     "bg": "#0F172B",
     "dark": true
   },
+  "f-scan-receipt": {
+    "bg": "#0F172B",
+    "dark": true
+  },
+  "f-scan-statement": {
+    "bg": "#0F172B",
+    "dark": true
+  },
   "f-schedules": {
     "bg": "#0F172B",
     "dark": true

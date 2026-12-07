@@ -1029,16 +1029,17 @@ html:not(.js) .sheet:target { display: block; position: static; width: auto; mar
 
 .site-footer { padding-block: var(--space-12) var(--space-8); background: var(--color-paper); color: var(--color-ink); border-top: 1px solid var(--color-line); }
 .footer-grid { display: grid; gap: var(--space-8); }
-.footer-brand { display: grid; gap: var(--space-3); max-width: 22rem; }
+.footer-brand { display: grid; gap: var(--space-3); align-content: start; max-width: 22rem; }
 .footer-brand .lockup { height: 28px; width: auto; color: var(--color-ink); }
 .footer-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--space-6); }
 .footer-links h2 { font-size: var(--text-eyebrow); font-weight: 800; letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--color-ink-muted); margin-bottom: var(--space-2); }
 .footer-links ul { padding: 0; list-style: none; display: grid; }
 .footer-links a { display: inline-flex; align-items: center; min-height: var(--target); min-width: var(--target); max-width: 100%; color: var(--color-ink); text-decoration: none; }
-.footer-links a.email { overflow-wrap: anywhere; }
+.footer-links a.email { overflow-wrap: normal; word-break: normal; }
 .footer-links a:hover { text-decoration: underline; }
 .footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-10); padding-top: var(--space-6); border-top: 1px solid var(--color-line); color: var(--color-ink-muted); font-size: var(--text-caption); }
 .footer-grid > * { min-width: 0; }
+@media (max-width: 39.99em) { .footer-links { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); } }
 @media (min-width: 56em) { .footer-grid { grid-template-columns: 1fr 1.4fr; } }
 
 /* ---------------------------------------------------------------- content pages (privacy, terms, deletion, 404) */
@@ -1061,6 +1062,149 @@ html:not(.js) .sheet:target { display: block; position: static; width: auto; mar
 .join-private { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-3); max-width: 40rem; color: var(--color-ink-muted); font-size: var(--text-body-small); }
 .join-private a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
 
+
+/* ---------------------------------------------------------------- guides and tools (owner, 2026-12-06; GuidePage.astro) */
+/* The homepage's hero, compact: a breadcrumb over the head, then the page's real screens rising out of the landscape. */
+/* Homepage dialogs link to their guide (and the loan and budget calculators). */
+.detail-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); }
+.guide-hero { padding-bottom: 0; }
+.guide-hero.is-bare { padding-bottom: clamp(var(--space-12), 6vw, 96px); }
+.guide-hero.is-tool { background: var(--color-paper); } /* no landscape below it, so no glow to cut off */
+.guide-hero.is-tool { padding-top: clamp(var(--space-4), 2vw, var(--space-8)); padding-bottom: clamp(var(--space-6), 3vw, var(--space-10)); }
+.guide-hero.is-tool .hero-head { gap: var(--space-3); }
+.guide-hero.is-tool h1 { font-size: min(var(--text-display), 11vw); }
+.crumbs ol { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 var(--space-2); padding: 0; margin: 0; list-style: none; font-size: var(--text-body-small); color: var(--color-ink-muted); }
+.crumbs li { display: inline-flex; align-items: center; gap: var(--space-2); }
+.crumbs li + li::before { content: '›'; content: '›' / ''; } /* the separator is decoration: no spoken text */
+.crumbs a { display: inline-flex; align-items: center; min-height: var(--target); color: var(--color-ink-muted); }
+.crumbs a:hover { color: var(--color-link-hover); }
+.guide-stage { position: relative; z-index: 1; display: flex; justify-content: center; margin-top: clamp(var(--space-10), 5vw, var(--space-16)); padding-bottom: clamp(var(--space-12), 6vw, 96px); }
+.guide-stage .feature-art { --phone-w: clamp(220px, 64vw, 290px); }
+.guide-stage .feature-art.is-pair { --phone-w: clamp(220px, 64vw, 270px); }
+@media (min-width: 40em) { .guide-stage .feature-art.is-pair { --phone-w: clamp(180px, 36vw, 250px); gap: var(--space-8); } }
+.guide-art-shared { width: min(100%, 30rem); }
+.guide-stage .device { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8) inset, 0 0 0 calc(var(--phone-w) * 0.006) var(--color-device-edge), 0 60px 90px -46px rgba(16, 24, 52, 0.55), 0 24px 40px -26px rgba(16, 24, 52, 0.36); }
+.guide-stage .device.is-angle { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.75) inset, 0 0 0 calc(var(--phone-w) * 0.006) var(--color-device-edge), -24px 36px 56px -26px rgba(0, 0, 0, 0.6); }
+
+/* Points: short titled notes on a rule (the Multicurrency dialog's notes, in Lucento blue on paper, sun at night). */
+.points { display: grid; gap: var(--space-8) clamp(var(--space-8), 4vw, var(--space-12)); padding: 0; margin: 0; list-style: none; }
+.points li { display: grid; gap: var(--space-2); align-content: start; padding-top: var(--space-4); border-top: 2px solid var(--color-action); }
+.theme-night .points li { border-top-color: var(--color-sun); }
+.points p { color: var(--color-ink-muted); }
+@media (min-width: 48em) { .points { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64em) { .points.is-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.guide-note { margin-top: var(--space-10); max-width: 46rem; }
+.guide-detail { align-items: center; }
+.guide-detail.guide-top { align-items: start; } /* two columns of copy start level */
+.guide-detail .detail-copy h2 { margin-top: calc(var(--space-2) * -1); }
+.guide-detail .link-arrow { justify-self: start; }
+.guide-fx { align-items: start; }
+.guide-for { display: grid; gap: var(--space-4); margin-top: clamp(var(--space-12), 6vw, var(--space-16)); max-width: 40rem; }
+.guide-ledger { max-width: 56rem; margin-inline: auto; }
+.guide-ledger > div:last-child { border-bottom: 1px solid var(--color-line); }
+.guide-ledger dt span { color: var(--color-action); }
+.guide-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-8); }
+.guide-cta .stack { max-width: 44rem; }
+.guide-ask { margin-top: var(--space-8); }
+.prose-block { display: grid; gap: var(--space-4); max-width: 60ch; }
+.formula { padding: var(--space-5) var(--space-6); border-radius: var(--radius-md); background: var(--color-card); border: 1px solid var(--color-line); font-weight: 700; font-size: var(--text-title); font-variant-numeric: tabular-nums; overflow-x: auto; }
+.formula sup { font-size: max(0.7em, 0.75rem); }
+
+/* The three closest guides and tools: a quiet one-row list on wide screens, each link a full row; the footer has all. */
+.more-all { margin-top: var(--space-4); font-size: var(--text-body-small); }
+.footer-links a[aria-current='page'] { font-weight: 700; }
+.more-links { display: grid; gap: 0 clamp(var(--space-6), 4vw, var(--space-12)); padding: 0; margin: 0; list-style: none; border-bottom: 1px solid var(--color-line); }
+.more-links li { border-top: 1px solid var(--color-line); }
+.more-links a { display: grid; gap: var(--space-1); align-content: center; min-height: 72px; padding: var(--space-4) 0; color: var(--color-ink); text-decoration: none; }
+.more-name { font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.more-line { color: var(--color-ink-muted); font-size: var(--text-body-small); }
+.more-links a:hover .more-name { color: var(--color-action); }
+@media (min-width: 48em) { .more-links { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Calculators: the form on paper, the answer on a night panel beside it (stacked on phones). */
+.calc-band { padding-top: 0; }
+.calc { display: grid; gap: var(--space-8); align-items: start; }
+.calc > * { min-width: 0; }
+@media (min-width: 48em) { .calc { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(var(--space-8), 4vw, 80px); } }
+.calc-form { display: grid; gap: var(--space-6); }
+.field { display: grid; gap: var(--space-2); margin: 0; padding: 0; border: 0; }
+.field > label, .field > legend, .split-input label { font-weight: 700; }
+.field > legend { padding: 0; margin-bottom: var(--space-2); }
+.input-row { display: flex; align-items: center; gap: var(--space-2); }
+.input, .select {
+  min-height: 56px; border: 1.5px solid var(--color-line-strong); border-radius: var(--radius-md); background: var(--color-card);
+  color: var(--color-ink); font: inherit; font-size: 1.125rem; font-weight: 600;
+}
+.input { flex: 1 1 auto; width: 100%; min-width: 0; padding: 0 var(--space-4); font-variant-numeric: tabular-nums; }
+.select { flex: none; padding: 0 var(--space-3); cursor: pointer; }
+.input:hover, .select:hover { border-color: var(--color-ink-muted); }
+.input:focus-visible, .select:focus-visible { outline: var(--focus-ring) solid var(--color-focus); outline-offset: 2px; border-color: var(--color-action); }
+.input[aria-invalid='true'] { border-color: var(--color-negative); border-width: 2px; }
+.input-unit { flex: none; min-width: 1.5rem; font-weight: 700; color: var(--color-ink-muted); }
+.field-hint { font-size: var(--text-body-small); color: var(--color-ink-muted); }
+.field-error, .field-hint.is-error { font-size: var(--text-body-small); font-weight: 600; color: var(--color-negative); }
+.field-error::before, .field-hint.is-error::before { content: '! '; content: '! ' / ''; font-weight: 800; } /* decoration: not spoken */
+.calc-nojs { display: none; }
+html:not(.js) .calc-nojs { display: block; }
+.calc-result { display: grid; gap: var(--space-2); align-content: start; padding: clamp(var(--space-6), 4vw, var(--space-10)); border-radius: var(--radius-xl); border: 1px solid var(--color-line); background-color: var(--color-card); container-type: inline-size; } /* a raised night surface: it keeps its edge on a night page too */
+.calc-label { font-size: var(--text-eyebrow); font-weight: 800; letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--color-sun); }
+/* The payment never breaks mid-number: its size follows its length (--chars, set with the figure) and the card's width. */
+.calc-figure { font-size: min(var(--text-display), 12vw); font-size: min(var(--text-display), calc(135cqi / max(var(--chars, 9), 9))); line-height: 1.05; font-weight: 800; letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.calc-sums { display: grid; margin-top: var(--space-4); }
+.calc-sums div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-1) var(--space-4); padding: var(--space-3) 0; border-top: 1px solid var(--color-line); }
+.calc-sums dt { min-width: 0; color: var(--color-ink-muted); }
+.calc-sums dd { min-width: 0; overflow-wrap: anywhere; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.calc-error { margin-top: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.06); font-weight: 600; }
+/* While a field needs fixing, the last good figures stay but read as out of date (never colour alone: the note says so). */
+.calc.is-stale .calc-figure, .calc.is-stale .calc-sums dd, .calc.is-stale .split-amount, .calc.is-stale .calc-peek b { color: var(--color-ink-muted); text-decoration: line-through; text-decoration-thickness: 2px; }
+/* Phones: while the form is on screen and the result card isn't, a one-line result is fixed to the bottom of the
+   screen (above the keyboard: tool pages resize for it), so the figure stays in view as you type (critic r1 P1-4). It
+   takes no room in the page, and the script keeps the focused field clear of it (scroll-padding plus a nudge on focus;
+   critic r2 P1-1). Decoration for sighted users: the live status speaks results. */
+.calc-peek { display: none; }
+@media (max-width: 47.99em) {
+  .calc-peek:not([hidden]) { position: fixed; inset: auto 0 0 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); padding: var(--space-3) var(--gutter) calc(var(--space-3) + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--color-line); background-color: var(--color-card); box-shadow: 0 -10px 24px -14px rgba(11, 18, 41, 0.45); transition: opacity var(--dur-base) var(--ease-standard), visibility var(--dur-base); }
+  .calc-peek:not(.is-shown) { opacity: 0; visibility: hidden; }
+  .calc-peek b { min-width: 0; font-size: var(--text-title); font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .calc-peek span { min-width: 0; color: var(--color-ink-muted); font-size: var(--text-body-small); overflow-wrap: anywhere; }
+  .calc-peek.is-split { gap: 0 var(--space-4); }
+  .calc-peek.is-split b { font-size: var(--text-body); }
+  .peek-part { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-1); min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .calc-peek { transition: none; } }
+.schedule { margin-top: var(--space-8); border-top: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); }
+.schedule summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 64px; font-size: var(--text-title); font-weight: 700; cursor: pointer; list-style: none; }
+.schedule summary::-webkit-details-marker { display: none; }
+.schedule summary::after { content: ''; flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; border: 1.5px solid var(--color-line-strong); background: linear-gradient(currentColor, currentColor) center / 10px 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 10px no-repeat; transition: transform var(--dur-base) var(--ease-standard); }
+.schedule[open] summary::after { transform: rotate(45deg); }
+.schedule-note { margin-bottom: var(--space-3); color: var(--color-ink-muted); font-size: var(--text-body-small); }
+.table-scroll { max-height: 30rem; overflow: auto; margin-bottom: var(--space-6); border: 1px solid var(--color-line); border-radius: var(--radius-md); }
+/* Small phones: the payment is the same every month and the note above says so, so its column steps aside and the
+   rest fits without scrolling sideways (critic r1 P2-7). */
+/* While a field is wrong the months are out of date: dimmed, and inert (no focus, not read). */
+.schedule.is-stale .table-scroll { opacity: 0.45; }
+.schedule.is-stale .schedule-note { color: var(--color-negative); font-weight: 600; }
+@media (max-width: 35.99em) {
+  .table-scroll :is(th, td):nth-child(2) { display: none; }
+}
+/* The narrowest phones: Month, Interest and Still owed, the column people check (critic r2 P2-5). */
+@media (max-width: 26.24em) {
+  .table-scroll :is(th, td):nth-child(4) { display: none; }
+  .table-scroll th, .table-scroll td { padding-inline: var(--space-2); }
+}
+.table-scroll table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: var(--text-body-small); }
+.table-scroll th, .table-scroll td { padding: var(--space-2) var(--space-4); text-align: right; white-space: nowrap; border-bottom: 1px solid var(--color-line); }
+.table-scroll thead th { position: sticky; top: 0; background: var(--color-card); font-weight: 700; }
+.table-scroll th[scope='row'], .table-scroll thead th:first-child { text-align: left; font-weight: 600; }
+.split-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: var(--space-4); }
+.split-input { display: grid; gap: var(--space-2); }
+.split-result { display: grid; gap: 0; padding: 0; margin: var(--space-2) 0 0; list-style: none; }
+.split-result li { display: grid; gap: var(--space-1); padding: var(--space-4) 0; border-top: 1px solid var(--color-line); }
+.split-result li:first-child { border-top: 0; padding-top: var(--space-2); }
+.split-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); font-weight: 700; }
+.split-pct { color: var(--color-sun); font-variant-numeric: tabular-nums; }
+.split-amount { font-size: min(var(--text-headline), 10vw); line-height: 1.1; font-weight: 800; letter-spacing: var(--tracking-headline); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.split-eg { color: var(--color-ink-muted); font-size: var(--text-body-small); }
 
 /* ---------------------------------------------------------------- forced colours */
 @media (forced-colors: active) {

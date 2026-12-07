@@ -1,0 +1,154 @@
+---
+/**
+ * A feature guide or free tool (owner, 2026-12-06). One search, answered in the homepage's language: a centred light
+ * hero (breadcrumb, eyebrow, headline, lede, the Google Play status) with the real screens rising out of the app's
+ * landscape (slot "art"), then the page's own sections (default slot), its questions, the other guides and tools, and
+ * the closing night band. A tool's hero is only the breadcrumb, headline and one sentence, so the calculator itself is
+ * on the first screen (critic r1 P1-4); its Play status waits for the page's end. Structured data: a breadcrumb and
+ * the page's questions.
+ */
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PlayCta from './PlayCta.astro';
+import DialogScript from './DialogScript.astro';
+import Reveal from './Reveal.astro';
+import { guides, related, tools, type Faq } from '../../data/guides';
+import { site } from '../../data/site';
+
+interface Props {
+  /** The <title>: the search first, then "| Lucento". */
+  title: string;
+  description: string;
+  /** This page in the breadcrumb, and its name in structured data. */
+  crumb: string;
+  eyebrow: string;
+  pro?: boolean;
+  /** The headline's first line, then its second line in the accent colour. */
+  h1: string;
+  h1Accent?: string;
+  lede: string;
+  facts?: string[];
+  faq: Faq[];
+  /** Extra structured data (a calculator's WebApplication). */
+  jsonLd?: object[];
+  /** A preload for the first screen in the art, so the hero's phone paints early. */
+  preload?: string;
+  /** A free tool: a compact hero (no eyebrow, no Play status, no facts) so the tool starts on the first screen. */
+  tool?: boolean;
+  /** The questions' heading, in the page's own words. */
+  faqTitle: string;
+  /** The closing band's line under "Coming soon to Google Play." */
+  closing: string;
+}
+
+const { title, description, crumb, eyebrow, pro = false, h1, h1Accent, lede, facts = [], faq, jsonLd = [], preload, tool = false, faqTitle, closing } = Astro.props;
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const base = Astro.site ?? new URL('https://www.lucentoapp.com');
+const all = [...guides, ...tools];
+const closest = (related[path] ?? []).map((href) => all.find((p) => p.href === href)!);
+const hasArt = Astro.slots.has('art');
+const arrow = `<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>`;
+
+const data = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Lucento', item: new URL('/', base).href },
+      { '@type': 'ListItem', position: 2, name: crumb, item: new URL(path, base).href },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
+  },
+  ...jsonLd,
+];
+---
+
+<SiteLayout title={title} description={description} jsonLd={data} resizesContent={tool}>
+  <Fragment slot="head">
+    {preload && <link rel="preload" as="image" type="image/avif" href={`/screens/${preload}-560.avif`} imagesrcset={`/screens/${preload}-400.avif 400w, /screens/${preload}-560.avif 560w`} imagesizes="(min-width: 40em) 270px, 64vw" fetchpriority="high" />}
+  </Fragment>
+
+  <section class:list={['hero', 'guide-hero', !hasArt && 'is-bare', tool && 'is-tool']} aria-labelledby="h1">
+    <div class="wrap hero-head">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Lucento</a></li>
+          <li><span aria-current="page">{crumb}</span></li>
+        </ol>
+      </nav>
+      {!tool && <p class="eyebrow">{eyebrow}{pro && <> <span class="pro-tag">Pro</span></>}</p>}
+      <h1 id="h1">{h1}{h1Accent && <> <span class="accent">{h1Accent}</span></>}</h1>
+      <p class="lede">{lede}</p>
+      {!tool && (
+        <div class="hero-actions">
+          <PlayCta />
+          <a class="link-arrow" href="/#features">All features <Fragment set:html={arrow} /></a>
+        </div>
+      )}
+      {facts.length > 0 && (
+        <ul class="hero-facts" aria-label="Good to know">
+          {facts.map((fact) => <li>{fact}</li>)}
+        </ul>
+      )}
+    </div>
+    {hasArt && <div class="guide-stage"><slot name="art" /></div>}
+    {hasArt && <div class="hero-ground" aria-hidden="true"></div>}
+  </section>
+
+  <slot />
+
+  <section class="band" aria-labelledby="h-faq">
+    <div class="wrap-narrow">
+      <div class="section-head">
+        <h2 id="h-faq">{faqTitle}</h2>
+      </div>
+      <div class="faq">
+        {faq.map((item) => (
+          <details>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+      <p class="muted guide-ask">Something else? Write to <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
+    </div>
+  </section>
+
+  <section class="band band-haze" aria-labelledby="h-more">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="h-more">Keep reading.</h2>
+      </div>
+      <ul class="more-links">
+        {closest.map((p) => (
+          <li>
+            <a href={p.href}>
+              <span class="more-name">{p.name}{p.pro && <> <span class="pro-tag">Pro</span></>}</span>
+              <span class="more-line">{p.line}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="muted more-all">Every guide and free tool is in the footer.</p>
+    </div>
+  </section>
+
+  <section class="finale theme-night" aria-labelledby="h-finale">
+    <div class="wrap finale-inner">
+      <h2 id="h-finale" class="display">
+        {site.playListed ? <>Get Lucento <span class="accent">on Google Play.</span></> : <>Coming soon <span class="accent">to Google Play.</span></>}
+      </h2>
+      <p class="lede">{closing}</p>
+      <div class="hero-actions">
+        <PlayCta />
+        <a class="link-arrow" href="/#pricing">Compare the plans <Fragment set:html={arrow} /></a>
+      </div>
+    </div>
+    <div class="hero-ground" aria-hidden="true"></div>
+  </section>
+  <DialogScript />
+  <Reveal />
+</SiteLayout>

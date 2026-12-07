@@ -1,0 +1,100 @@
+---
+/**
+ * Guide: tracking bills (owner, 2026-12-06). Facts: the homepage's Bills and schedules and Budgets dialogs,
+ * lucento-android docs/CALCULATIONS.md (Safe to spend: bills come off both limits and the lower one is shown; expected
+ * income is never added; scheduled items are never posted automatically). The app sends no reminder notifications
+ * (README "Not yet"), so this page never promises them.
+ */
+import GuidePage from '../components/site/GuidePage.astro';
+import Phone from '../components/site/Phone.astro';
+import type { Faq } from '../data/guides';
+
+const faq: Faq[] = [
+  {
+    q: 'Does Lucento pay my bills?',
+    a: 'No. Lucento never moves money or connects to your bank. When you pay a bill, mark it paid in Lucento and it’s recorded from the wallet you paid with.',
+  },
+  {
+    q: 'Will it send me a notification when a bill is due?',
+    a: 'Not yet: Lucento doesn’t send notifications. What’s due this week waits in the bell on Home, overdue bills are flagged, and Scheduled lists every bill with its next date.',
+  },
+  {
+    q: 'Are bills taken out of my budget?',
+    a: 'They’re set aside before Lucento tells you what’s safe to spend. Unpaid bills due by the end of the month come off what’s left of your budget and off the money in your spending wallets, and Safe to spend shows the lower of the two. Once you mark a bill paid, it’s spending in its category.',
+  },
+  {
+    q: 'Can I schedule my salary too?',
+    a: 'Yes. Income, expenses and transfers can all repeat. Your salary shows in the agenda on its date, but it never counts as money you have until it arrives and you record it.',
+  },
+  {
+    q: 'How many bills can I schedule on the free plan?',
+    a: 'As many as you need. Scheduled bills, salary and debt payments are unlimited on every plan.',
+  },
+  {
+    q: 'What about credit card bills?',
+    a: 'Give a card its statement and due days and Lucento shows what’s due. The bell lists the payment when it comes up, and it opens already filled in.',
+  },
+];
+---
+
+<GuidePage
+  title="Bill tracker app: see every bill before it’s due | Lucento"
+  description="Lucento lines up your bills, salary and loan payments by date, flags what’s overdue and sets the bills aside before telling you what’s safe to spend. For Android."
+  crumb="Bill tracker"
+  eyebrow="Bills and schedules"
+  h1="Every bill, lined up"
+  h1Accent="before it’s due."
+  lede="Schedule rent, utilities, subscriptions, salary and loan installments once. Lucento lines them up by date, flags what’s overdue and sets the bills aside before it tells you what’s safe to spend."
+  facts={['Unlimited on the free plan', 'Never paid automatically', 'Works offline']}
+  faq={faq}
+  faqTitle="Questions about bills and reminders."
+  closing="Free to start: bills lined up before they’re due, and set aside before you spend."
+  preload="f-schedules"
+>
+  <div slot="art" class="feature-art is-pair">
+    <Phone file="f-schedules" treatment="window" max={560} eager alt="All schedules: every repeating bill, salary and loan payment with how often it comes and the next date." sizes="(min-width: 40em) 250px, 64vw" />
+    <Phone file="f-bell" treatment="angle" max={560} alt="The Dashboard’s bell open on upcoming payments due this week, including the overdue fibre internet bill and the credit card payment." sizes="(min-width: 40em) 250px, 40vw" />
+  </div>
+
+  <section class="band" aria-labelledby="h-agenda">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">One agenda</p>
+        <h2 id="h-agenda">Know what’s coming. Record it when it happens.</h2>
+      </div>
+      <ul class="points is-3">
+        <li>
+          <h3 class="title">Everything in date order</h3>
+          <p>Upcoming income, expenses and transfers in one list, with what’s overdue flagged. Each one repeats weekly, monthly or yearly, or every two weeks, three months and so on.</p>
+        </li>
+        <li>
+          <h3 class="title">This week, in the bell</h3>
+          <p>The bell on Home lists what’s due this week. A card payment opens already filled in, so recording it takes a moment.</p>
+        </li>
+        <li>
+          <h3 class="title">Nothing moves on its own</h3>
+          <p>Lucento never pays or records anything by itself. A bill becomes a transaction when you mark it paid (or you skip it), so your balances always match what really happened.</p>
+        </li>
+      </ul>
+      <p class="fine guide-note">Lucento doesn’t send notifications yet: what’s due shows in the bell and in Scheduled whenever you open the app.</p>
+    </div>
+  </section>
+
+  <section class="band theme-night" aria-labelledby="h-safe">
+    <div class="wrap detail guide-detail">
+      <div class="detail-copy">
+        <p class="eyebrow">Safe to spend</p>
+        <h2 id="h-safe">Bills come off before you spend.</h2>
+        <p class="lede">Unpaid bills due by the end of the month come off what’s left of your budget, and off the money in your spending wallets. Safe to spend shows the lower of the two, so a bill can never be spent twice.</p>
+        <ul class="ticks">
+          <li>A daily figure for the rest of the month</li>
+          <li>One sentence on what’s setting the limit: your budget, your wallets or both</li>
+          <li>Expected salary never counts until it arrives</li>
+        </ul>
+      </div>
+      <div class="detail-art">
+        <Phone file="s-budget" treatment="lift" lifts={[[0.04, 0.165, 0.92, 0.33], [0.04, 0.705, 0.92, 0.115]]} max={560} alt="The Budget screen for November 2026: ₱7,979.90 spent of a ₱25,900.00 budget, 31% spent with 26% of the month gone, marked On track; ₱2,270.20 safe to spend, ₱98.70 a day for 23 days, limited by what’s left of the budget after the bills still to come." sizes="(min-width: 56em) 270px, 64vw" />
+      </div>
+    </div>
+  </section>
+</GuidePage>
