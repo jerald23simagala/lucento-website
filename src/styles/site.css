@@ -142,6 +142,15 @@ a.play:hover { color: #fff; background: #111; }
 .play small { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.86; }
 .play b { font-size: 1.125rem; font-weight: 700; letter-spacing: -0.01em; }
 .play.is-soon { cursor: default; }
+/* From launch: Google's badge file, untouched. 168 of its 250 px are badge; the transparent edge around it is the clear
+   space Google asks for (a quarter of the badge's height), so it stays part of the link and nothing sits inside it.
+   The badge shows 56 px tall (40 px in the header), never less than Google's 28 px; no hover change to Google's artwork. */
+.play.is-badge { --badge: 56px; position: relative; display: inline-block; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; line-height: 0; }
+.play.is-badge.is-compact { --badge: 40px; }
+.play.is-badge img { display: block; width: auto; height: calc(var(--badge) * 250 / 168); }
+a.play.is-badge:hover { background: none; }
+.play.is-badge:focus-visible { outline: none; }
+.play.is-badge:focus-visible::after { content: ''; position: absolute; inset: calc(var(--badge) * 41 / 168); border-radius: 6px; outline: var(--focus-ring) solid var(--color-focus); outline-offset: 3px; }
 
 /* tick lists: a check in a soft disc (blue on paper, sun on night) */
 .ticks { display: grid; gap: var(--space-3); padding: 0; margin: 0; list-style: none; }

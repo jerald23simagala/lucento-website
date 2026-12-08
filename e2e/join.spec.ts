@@ -1,5 +1,6 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { site } from '../src/data/site';
+import { playLink } from '../src/lib/play-link';
 
 // /join: where a Lucento Shared invitation lands when the app can't open it itself (src/pages/join.astro). The QR code
 // and the link carry /join#<code>. That the code never leaves the browser is checked on the built site, with the
@@ -35,7 +36,9 @@ async function expectPlay(page: Page) {
   const play = page.locator('.join-actions .play');
   await expect(play).toBeVisible();
   if (site.playListed) {
-    await expect(play).toHaveAttribute('href', site.playUrl);
+    // Google's badge, linked to the listing with the join button's tags (src/lib/play-link.ts, CRO-3).
+    await expect(play).toHaveAttribute('href', playLink(site.playUrl, 'join'));
+    await expect(play.locator('img')).toHaveAttribute('alt', 'Get it on Google Play');
   } else {
     await expect(play).toHaveText(/Coming soon to\s*Google Play/);
     // No direct link to the store page yet (the intent's encoded fallback names it, but that isn't a link to it).
