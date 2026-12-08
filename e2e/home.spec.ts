@@ -2,6 +2,7 @@ import { readdirSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { faq, foreignWallets, looks, netWorthWithForeign, screens } from '../src/data/content';
 import { compareGroups, planCards } from '../src/data/plans';
+import { guides, tools } from '../src/data/guides';
 
 // The one-page site (2026-11-08). Screens and figures are the app's own (src/data/content.ts names the sources);
 // negative amounts carry U+2212, never a hyphen.
@@ -179,9 +180,14 @@ test.describe('homepage', () => {
       expect((await request.get(`/screens/${file}-560.webp`)).status(), file).toBe(404);
     }
     for (const file of ['f-shown-720.webp', 'f-hidden-720.webp']) expect((await request.get(`/screens/${file}`)).status(), file).toBe(404);
-    // And nothing else: every file in public/screens is one the page shows (principle 13), so a dialog screen has no
-    // 720 px file and no unused capture is published.
-    const unused = readdirSync(new URL('../public/screens/', import.meta.url)).filter((file) => !html.includes(`/screens/${file}`));
+    // And nothing else: every file in public/screens is one the site shows (principle 13), so a dialog screen has no
+    // 720 px file and no unused capture is published. The guides (2026-12-06) show screens too.
+    let shown = html;
+    for (const link of [...guides, ...tools]) {
+      await page.goto(link.href);
+      shown += await page.content();
+    }
+    const unused = readdirSync(new URL('../public/screens/', import.meta.url)).filter((file) => !shown.includes(`/screens/${file}`));
     expect(unused).toEqual([]);
     await expect(page.locator('.matrix')).toHaveCount(0);
   });
@@ -396,7 +402,11 @@ test.describe('homepage', () => {
     await page.locator('#offline .fcard-link').click();
     const offline = page.locator('dialog#about-offline');
     await expect(offline).toContainText('billing component');
-    await expect(offline).toContainText('Crash reports and usage counts stay off');
+    // Every default path the policy names, scanning included (critic r1 P0-1): never a count that leaves one out.
+    await expect(offline).toContainText('download the document scanner');
+    await expect(offline).toContainText('ML Kit and the scanner may send Google technical diagnostics');
+    await expect(offline).not.toContainText('two things');
+    await expect(offline).toContainText('Crash reports, usage counts and online voice stay off');
     await expect(offline.getByRole('link', { name: 'privacy policy' })).toHaveAttribute('href', '/privacy');
     await offline.getByRole('link', { name: 'What leaves your phone' }).click();
     await expect(page.locator('dialog#about-privacy')).toBeVisible();
@@ -436,7 +446,10 @@ test.describe('homepage', () => {
   test('multicurrency figures are the app’s conversions and add up', async ({ page }) => {
     await page.goto('/');
     const rows = page.locator('.fx-ledger li');
-    await expect(rows).toHaveCount(foreignWallets.length);
+    // The three foreign wallets, then the peso rest, so the visible rows add up to the total (critic r3 P1-1).
+    await expect(rows).toHaveCount(foreignWallets.length + 1);
+    await expect(rows.nth(3)).toContainText('Peso wallets, cards and loans');
+    await expect(rows.nth(3)).toContainText('₱232,350.10');
     await expect(rows.nth(0)).toContainText('$1,850.00');
     await expect(rows.nth(0)).toContainText('₱106,930.00');
     await expect(rows.nth(1)).toContainText('₱66,108.00');

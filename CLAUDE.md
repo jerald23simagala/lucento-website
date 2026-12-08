@@ -20,6 +20,9 @@ Lucento's marketing website (Astro on Vercel) for the Android app in `../lucento
   and press, the hero's light); always respect reduced motion; never trade performance for animation.
 - Mobile layouts are designed (swipe, folded menu, labelled table rows), not compressed desktop.
 - Keep Lucento's palette, logo and brand assets; tokens come from `design/horizon.tokens.json`.
+- Feature guides and free tools (owner, 2026-12-06) answer one search each, through `GuidePage`; they are listed in
+  `src/data/guides.ts`, and every page links to all the others. Calculators use integer minor units and must match
+  the app (the loan maths is checked against vectors from the app's formula). No ads on the site (owner, 2026-12-06).
 
 ## Truth
 

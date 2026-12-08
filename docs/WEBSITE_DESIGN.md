@@ -8,6 +8,10 @@ Shared invitation's QR code and link point at `/join#<code>`; when the app can't
 Open in Lucento on Android and explains elsewhere. The code after `#` is read only in the browser and never sent; the
 page is noindex and out of the sitemap; `src/lib/join-link.ts` holds the app's intent contract).
 
+The homepage stays the one page for the whole product. Beside it, since 2026-12-06 (owner), are **feature guides and
+free tools** that answer specific searches (see *Guides and free tools*). The site carries **no ads** (owner,
+2026-12-06); that is a decision about the website, not a promise about the app's Free plan.
+
 ## Permanent principles
 
 1. **Typography first.** Headings carry the page: Inter at 800 with tight negative tracking, uppercase tracked
@@ -83,9 +87,10 @@ page is noindex and out of the sitemap; `src/lib/join-link.ts` holds the app's i
   (the phone template: frame + `StatusBar` + screen), `StatusBar` (colours from `src/data/screen-tops.json`, written
   by `node scripts/screen-tops.mjs` after screens change), `HeroStage` (the hero's five-phone composition), `ThemeStudio`,
   `TypeDemo` (the Add transactions replica), `FeatureIcon` (card icons), `SharedArt` (the two hands),
-  `Dialog` + `DialogScript` (feature details and the plan comparison), `Pricing`.
+  `Dialog` + `DialogScript` (feature details and the plan comparison), `Pricing`, `GuidePage` (the guides and tools).
 - **Content:** `src/data/content.ts` (screens, themes, foreign wallets, FAQ — each with its source in the app),
-  `src/data/plans.ts` (approved plan copy; limits mirror the app's `PlanCatalog`).
+  `src/data/plans.ts` (approved plan copy; limits mirror the app's `PlanCatalog`), `src/data/guides.ts` (the guides and
+  tools, in the order the footer and the "more" lists show them).
 
 ## Homepage structure
 
@@ -130,6 +135,63 @@ The header lists the sections in page order (Themes, Features, Pricing, FAQ; cur
 owner review 3) with the Play
 status from 45em (720 px), so tablets held upright and foldables get the links too; phones get an icon menu. The
 breakpoint is in em, so with larger text the menu returns at a proportionally wider window.
+
+## Guides and free tools
+
+Added 2026-12-06 (owner: feature pages and free calculators, no ads). Each page answers one search plainly, then
+shows how Lucento does it. They are answers, not doorway pages: a reader who never installs the app still leaves with
+what they searched for.
+
+| Page | Answers |
+|---|---|
+| `/offline-budget-app/` | A budget app that works without an account, the internet or a bank login |
+| `/receipt-scanner/` | Reading receipts and statements on the phone (Lucento Scan) |
+| `/bill-tracker/` | Bills lined up before they're due (schedules, Upcoming, Safe to spend) |
+| `/loan-tracker/` | Tracking a loan's installments to the last one |
+| `/multi-currency-budget-app/` (Pro) | Several currencies, one total, at the rates you were given |
+| `/shared-budget-app/` (Pro) | One budget for two people on two Android phones (Lucento Shared) |
+| `/loan-calculator/` | Monthly amortization, total interest and the month-by-month schedule |
+| `/budget-calculator/` | The 50/30/20 split of take-home pay, or your own percentages |
+
+- **One frame:** `GuidePage` gives every page the same parts in the same order: breadcrumb, eyebrow, headline, lede,
+  the Play status and facts, the art, the page's own sections, five or six questions under the page's own heading
+  (with FAQPage structured data), "Keep reading" (the page's three closest pages, from `related` in
+  `src/data/guides.ts`; every page is someone's closest, and the footer, which marks the current page with
+  `aria-current`, lists them all) and the closing call to action with the page's own line. Titles are at most 64 characters and end " | Lucento"; descriptions are 100–170
+  characters.
+- **Tools come first** (critic rounds 1–2): a tool's hero is only the breadcrumb, headline and one sentence, so the
+  calculator starts on the first screen; form and result sit side by side from 48em. On phones (below 48em) a one-line
+  result is fixed to the bottom of the screen while the form is in view and the result card isn't (`ridingResult` in
+  `src/lib/calc-ui.ts`); it takes no room in the page. While it shows, `scroll-padding-bottom` keeps scrolled-to fields
+  above it, and a focused field under it is nudged up, also once a scroll that follows a focus settles (WCAG 2.4.11;
+  e2e tabs through both forms at 393×430 and 740×360, 100 % and 200 % text). Where it would take more than 30 % of the
+  window it steps aside. Tool pages set `interactive-widget=resizes-content` so it stays above the keyboard. The
+  payment figure never wraps: its size follows its length (`--chars`) and the card's width (container query units).
+  Results speak once per change (never on load), errors speak the field's own message, and struck-through stale
+  figures are hidden from screen readers; the stale schedule goes `inert` and its note says it's out of date. The
+  schedule is open from 48em and waits for a tap on phones, where Payment (below 36em) and Principal (below 420 px)
+  step aside so Month, Interest and Still owed fit.
+- **Truth:** each page's header comment names its sources in the app (README, docs/, the homepage's dialogs). The
+  same rules as the homepage apply: real screens with a treatment, Pro tagged, no "no ads" promise, U+2212 minus.
+- **Amounts are read by the app's rules:** `src/lib/amount-input.ts` ports lucento-android `core/money/MoneyParser.kt`
+  (grouping rules, Western and Indian; a comma that can't group is the decimal mark; "1.000" is asked about, never
+  guessed; nothing is multiplied by a dropped separator). "." is trusted as the page's decimal mark, the way the app
+  trusts the phone's. A sign or code is skipped only when it's the chosen currency's own; another's is named. Messages
+  come from `amountMessage` in `src/lib/calc-ui.ts`. The cap is 100 billion (the app takes a trillion).
+- **Calculators** work in integer minor units and send nothing. The loan payment is the app's
+  `DebtMath.monthlyInstallment` (lucento-android `domain/Debt.kt`) digit for digit: `src/lib/decimal.ts` reproduces Java's BigDecimal (34 digits,
+  half up) and `src/lib/loan.test.ts` checks 400 vectors generated by the app's own formula
+  (`scripts/loan-vectors/LoanVectors.java`; regenerate with
+  `java scripts/loan-vectors/LoanVectors.java > src/lib/loan.vectors.json` if the app's formula changes). The budget
+  split gives the leftover minor units to the largest remainders, so the parts always add up to the pay. Without
+  JavaScript both pages show a worked example computed at build time and say why it doesn't change.
+- **Links in:** the footer's Guides and Free tools groups, a "more" line at the bottom of the matching homepage
+  dialogs (debts, multicurrency, upcoming, budgeting, Shared, offline), and the typing replica's "Scan it" line.
+- **Open follow-ups:** (1) lucento-android `DemoMonth.kt` seeds the demo car loan's installment by hand (₱634.44, so
+  ₱6,344.40 in peso mode) instead of `DebtMath.monthlyInstallment` (₱6,344.53 for ₱120,000 at 24 % over 24 months):
+  seed it from the formula, then recapture `f-loan` and `f-schedules`; until then the loan calculator keeps the
+  card's monthly row out of focus. (2) The Shared guide shows SharedArt, not a capture: real Shared Space screens need
+  two signed-in accounts. (3) Every page shares the homepage's link preview image.
 
 ## Screens
 
@@ -176,6 +238,7 @@ site screen comes from one shot:
 | `f-loan` | tour › `12c-wallet-loan` |
 | `f-wallet-adjust` | tour › `12f-wallet-bank` |
 | `f-schedules` | tour › `18c-recurring-schedules` |
+| `f-scan-receipt`, `f-scan-statement` | lucento-studio `video/tools/capture/q1_capture.py` › `receipt`, `statement` (`receipt-rows`, `statement-rows`: the 0.5.22 showcase state in pesos, scanning the studio's sample receipt and statement from `q1_assets.py`; 2026-12-02) |
 | `l-tablet-milestones` | `capture_tablet.sh` › `t03-home-milestones` (Pixel Tablet 2560 × 1600; status bar 48 px and gesture bar 64 px cropped; 720 and 1200 px) |
 | `l-fold-wallets` | `capture_foldable.sh` › `wide-wallets` (2688 × 2016 at 420 dpi; bars from `wide.txt`, 63 and 84 px; 640 and 840 px). Raw captures: lucento-studio `lab/captures/2026-11-27-large-screens/` |
 | `f-shown`, `f-hidden` | showcase › `home-shown`, `home-hidden` |
@@ -188,5 +251,7 @@ site screen comes from one shot:
 the hero stage (Dashboard sharp and centred, Budget and Wallets cropped, no enumerating controls, short on phones), screens kept back are not published, the replica's whole flow and its figures,
 every card's dialog (opens, closes, returns focus), the pricing switch and comparison dialog, nothing spilling out of
 its section, card or dialog, the phone template, theme switcher, hide-amounts switch, multicurrency figures, pricing cells, FAQ and its structured data,
-overflow at 320–390 px with text at 200 %, keyboard, no-JS, reduced motion, CLS, redirects and the other pages).
+overflow at 320–390 px with text at 200 %, keyboard, no-JS, reduced motion, CLS, redirects and the other pages;
+e2e/guides.spec.ts covers the guides and tools: titles, descriptions, one headline, breadcrumbs, questions and their
+structured data, the links between them, phone treatments, overflow, both calculators' figures and errors, and no-JS).
 Then the studio's audit (`qa/audit.mjs --lighthouse`) and a blind design-critic round.

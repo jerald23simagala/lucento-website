@@ -18,7 +18,7 @@ import Dialog from '../components/site/Dialog.astro';
 import DialogScript from '../components/site/DialogScript.astro';
 import Reveal from '../components/site/Reveal.astro';
 import LargeScreens from '../components/site/LargeScreens.astro';
-import { faq, foreignWallets, netWorthWithForeign } from '../data/content';
+import { faq, foreignWallets, netWorthWithForeign, pesoNetWorth } from '../data/content';
 import { formatMinor } from '../lib/money';
 import { site } from '../data/site';
 
@@ -252,9 +252,10 @@ const jsonLd = [
               <li>Repayments are transfers, so they never count as spending twice; interest is an expense</li>
               <li>Free: 2 cards or loans. Pro: as many as you need</li>
             </ul>
+            <p class="detail-links"><a class="link-arrow detail-more" href="/loan-tracker/">More on tracking loans <Fragment set:html={arrow} /></a><a class="link-arrow detail-more" href="/loan-calculator/">Try the loan calculator <Fragment set:html={arrow} /></a></p>
           </div>
           <div class="detail-art">
-            <Phone file="f-loan" treatment="focus" region={[0.05, 0.075, 0.9, 0.29]} max={560} alt="A car loan at 24% a year: ₱108,000.00 remaining, 3 of 24 installments paid, principal ₱120,000.00, paid ₱12,000.00, monthly ₱6,344.40." sizes="(min-width: 56em) 270px, 60vw" />
+            <Phone file="f-loan" treatment="focus" region={[0.05, 0.075, 0.9, 0.205]} max={560} alt="A car loan in Lucento at 24% a year: ₱108,000.00 remaining, 3 of 24 installments paid." sizes="(min-width: 56em) 270px, 60vw" />
           </div>
         </div>
       </Dialog>
@@ -297,6 +298,11 @@ const jsonLd = [
                 </li>
               ))
             }
+            <li class="fx-home">
+              <span class="fx-code" aria-hidden="true">PHP</span>
+              <span class="fx-name">Peso wallets, cards and loans<small>Everything else · PHP</small></span>
+              <span class="fx-value"><span class="fx-own">{peso(pesoNetWorth)}</span></span>
+            </li>
           </ul>
           <p class="fx-total"><span class="muted">Net worth, all in pesos</span> <b>{peso(netWorthWithForeign)}</b></p>
           <p class="fine">Balances and rates from Lucento’s demo month, not today’s rates.</p>
@@ -311,6 +317,7 @@ const jsonLd = [
         <li><h3 class="title">Rates without your money</h3><p>Rates come from public exchange-rate services. Only two currency codes and a date are sent, never an amount; turn it off in Settings › Money. The <a href="/privacy">privacy policy</a> has the details.</p></li>
         <li><h3 class="title">Works offline too</h3><p>No connection? Type the rate yourself. Lucento keeps what you chose and never silently replaces it later.</p></li>
       </ul>
+      <p class="detail-links"><a class="link-arrow detail-more" href="/multi-currency-budget-app/">More on wallets in other currencies <Fragment set:html={arrow} /></a></p>
 
       </Dialog>
 
@@ -365,6 +372,7 @@ const jsonLd = [
             <li>The bell lists what’s due this week; a card payment opens already filled in</li>
             <li>Nothing is recorded until you mark it paid, so your balances stay true</li>
           </ul>
+            <p class="detail-links"><a class="link-arrow detail-more" href="/bill-tracker/">More on tracking bills <Fragment set:html={arrow} /></a></p>
           </div>
           <div class="detail-art">
             <div class="feature-art is-pair">
@@ -387,6 +395,7 @@ const jsonLd = [
             <li>As a month ends, plan the next one: a yearly bill or a birthday gets its own amount</li>
             <li>Milestones: your budget year month by month <span class="pro-tag">Pro</span>, each month’s recap and the awards you earn</li>
           </ul>
+            <p class="detail-links"><a class="link-arrow detail-more" href="/budget-calculator/">Try the 50/30/20 budget calculator <Fragment set:html={arrow} /></a></p>
           </div>
           <div class="detail-art">
             <div class="feature-art is-pair">
@@ -424,6 +433,7 @@ const jsonLd = [
               <li>Your partner records as they spend; you stay in charge of the plan and the invitation</li>
           <li>Every rule here is enforced by Lucento’s server, not just the app</li>
         </ul>
+            <p class="detail-links"><a class="link-arrow detail-more" href="/shared-budget-app/">More on sharing a budget <Fragment set:html={arrow} /></a></p>
           </div>
           <div class="detail-art" data-awake>
             <SharedArt class="detail-shared" />
@@ -452,9 +462,10 @@ const jsonLd = [
               <li><span>Lucento Shared with one partner <span class="pro-tag">Pro</span></span></li>
               <li>The AI adviser, and Smarter reading with Pro (Gemini)</li>
             </ul>
-            <p class="fine">Even without an account, two things reach the network by default: an exchange-rate lookup when you record something in another currency (two currency codes and a date; offline, you type the rate), and Google Play’s billing component, which sends Google its own diagnostics. If you buy Pro, the app also checks that purchase with Lucento’s server every few hours while online. Crash reports and usage counts stay off until you turn them on. <a href="#about-privacy" data-dialog="about-privacy">What leaves your phone</a> lists every path; the <a href="/privacy">privacy policy</a> has every detail.</p>
+            <p class="fine">Even without an account, a few things reach the network without being turned on: an exchange-rate lookup when you record something in another currency (two currency codes and a date; offline, you type the rate); Google Play’s billing component, which sends Google its own diagnostics; and, when you scan, Google’s tools: the first “Scan pages” has Google Play services download the document scanner, and ML Kit and the scanner may send Google technical diagnostics, never the images or the text. If you buy Pro, the app also checks that purchase with Lucento’s server every few hours while online. Crash reports, usage counts and online voice stay off until you turn them on. <a href="#about-privacy" data-dialog="about-privacy">What leaves your phone</a> lists every path; the <a href="/privacy">privacy policy</a> has every detail.</p>
           </div>
         </div>
+        <p class="detail-links"><a class="link-arrow detail-more" href="/offline-budget-app/">More on working offline <Fragment set:html={arrow} /></a></p>
       </Dialog>
       <Dialog id="about-privacy" kicker="Security and privacy" title="Private by default. Locked when you want." night wide>
         <div class="detail">

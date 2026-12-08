@@ -1,0 +1,299 @@
+---
+/**
+ * Free tool: the loan calculator (owner, 2026-12-06). The monthly payment is the app's suggested amortization, digit for
+ * digit (src/lib/loan.ts mirrors lucento-android DebtMath.monthlyInstallment; loan.test.ts checks 400 Java BigDecimal
+ * vectors). The example is worked out at build time, so the page shows real figures without JavaScript; the script
+ * recalculates as you type, in the browser only (nothing is sent: connect-src stays 'self' and the script calls nothing).
+ */
+import GuidePage from '../components/site/GuidePage.astro';
+import Phone from '../components/site/Phone.astro';
+import { loanPlan } from '../lib/loan';
+import { calculatorCurrencies } from '../lib/amount-input';
+import { formatMinor } from '../lib/money';
+import type { Faq } from '../data/guides';
+
+const plan = loanPlan(30_000_000n, 36, 1_200, 2)!;
+const peso = (minor: bigint) => formatMinor(Number(minor));
+const lastDiffers = plan.rows.at(-1)!.payment !== plan.payment;
+const arrow = `<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>`;
+
+const faq: Faq[] = [
+  {
+    q: 'What is amortization?',
+    a: 'The fixed amount you pay each month to repay a loan with its interest. Early on, much of each payment is interest; as the balance falls, more of it goes to the amount you borrowed.',
+  },
+  {
+    q: 'Is the interest rate yearly or monthly?',
+    a: 'Yearly. If your lender quotes a monthly rate, multiply it by 12: 1.5% a month is 18% a year.',
+  },
+  {
+    q: 'My lender quotes an “add-on” rate. Can I use it here?',
+    a: 'Not directly. An add-on rate charges interest on the full amount for the whole term, however much you’ve already repaid, so it costs more than the same rate on a falling balance, which is what this calculator works out. For an add-on loan, go by the monthly payment in your contract.',
+  },
+  {
+    q: 'Why is my lender’s figure a little different?',
+    a: 'Lenders may count interest by the day, round each month their own way, or add fees and insurance to the payment. Your statement has the final word.',
+  },
+  {
+    q: 'Is anything I type sent anywhere?',
+    a: 'No. The calculator works in your browser and sends nothing, and this site uses no analytics and no cookies.',
+  },
+];
+
+const webApp = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Loan calculator by Lucento',
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Any',
+  browserRequirements: 'Requires JavaScript',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'PHP' },
+};
+---
+
+<GuidePage
+  title="Loan calculator: monthly payment and total interest | Lucento"
+  description="Work out a loan’s monthly amortization, total interest and month-by-month schedule from the amount, yearly rate and term. Free, exact, in pesos or any currency."
+  crumb="Loan calculator"
+  eyebrow="Free tool"
+  h1="Loan calculator,"
+  h1Accent="month by month."
+  lede="Type the amount, the yearly interest rate and the term to see the monthly payment, the total interest and every month until it’s paid off."
+  faq={faq}
+  tool
+  faqTitle="Questions about loan payments."
+  closing="Free to start: add the loan, and Lucento counts down every installment."
+  jsonLd={[webApp]}
+>
+  <section class="band calc-band" aria-labelledby="h-calc">
+    <div class="wrap">
+      <h2 id="h-calc" class="sr-only">Your loan</h2>
+      <div class="calc" data-loan-calc>
+        <form class="calc-form" novalidate>
+          <div class="field">
+            <label for="loan-amount">Amount borrowed</label>
+            <div class="input-row">
+              <select id="loan-currency" class="select" aria-label="Currency">
+                {calculatorCurrencies.map((c) => <option value={c.code} selected={c.code === 'PHP'}>{c.code}</option>)}
+              </select>
+              <input id="loan-amount" class="input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" enterkeyhint="next" value="300,000" aria-describedby="loan-amount-error" />
+            </div>
+            <p class="field-error" id="loan-amount-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="loan-rate">Interest rate a year</label>
+            <div class="input-row">
+              <input id="loan-rate" class="input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" enterkeyhint="next" value="12" aria-describedby="loan-rate-hint loan-rate-error" />
+              <span class="input-unit" aria-hidden="true">%</span>
+            </div>
+            <p class="field-hint" id="loan-rate-hint">From 0 to 100. Quoted a monthly rate? Multiply it by 12.</p>
+            <p class="field-error" id="loan-rate-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="loan-term">Term</label>
+            <div class="input-row">
+              <input id="loan-term" class="input" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="36" aria-describedby="loan-term-error" />
+              <select id="loan-unit" class="select" aria-label="Term in">
+                <option value="months" selected>months</option>
+                <option value="years">years</option>
+              </select>
+            </div>
+            <p class="field-error" id="loan-term-error" hidden></p>
+          </div>
+          <p class="calc-nojs fine">This calculator needs JavaScript. The figures show an example: {peso(30_000_000n)} at 12% a year over 36 months.</p>
+          <p class="calc-peek theme-night" data-peek hidden aria-hidden="true"><b data-out="peek-main">{peso(plan.payment)}</b> <span>a month · <span data-out="peek-sub">{peso(plan.totalInterest)}</span> interest</span></p>
+        </form>
+
+        <div class="calc-result theme-night">
+          <p class="calc-label">Monthly payment</p>
+          <p class="calc-figure" data-out="payment" data-figures style={`--chars: ${peso(plan.payment).length}`}>{peso(plan.payment)}</p>
+          <dl class="calc-sums" data-figures>
+            <div><dt>Total interest</dt><dd data-out="interest">{peso(plan.totalInterest)}</dd></div>
+            <div><dt>Total you pay</dt><dd data-out="total">{peso(plan.totalPaid)}</dd></div>
+            <div><dt>Payments</dt><dd data-out="count">{lastDiffers ? `${plan.rows.length}, the last ${peso(plan.rows.at(-1)!.payment)}` : `${plan.rows.length}`}</dd></div>
+          </dl>
+          <p class="calc-error" data-out="error" hidden></p>
+          <p class="sr-only" aria-live="polite" data-status></p>
+        </div>
+      </div>
+
+      <details class="schedule" open>
+        <summary>Month by month</summary>
+        <p class="schedule-note" data-out="each">{lastDiffers ? `Every payment is ${peso(plan.payment)}; the last is ${peso(plan.rows.at(-1)!.payment)}.` : `Every payment is ${peso(plan.payment)}.`}</p>
+        {/* The table scrolls sideways on small phones; a focusable, labelled region lets keyboard users scroll it (WCAG 2.1.1). */}
+        {/* eslint-disable-next-line astro/jsx-a11y/no-noninteractive-tabindex */}
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Payments month by month">
+          <table>
+            <thead>
+              <tr><th scope="col">Month</th><th scope="col">Payment</th><th scope="col">Interest</th><th scope="col">Principal</th><th scope="col">Still owed</th></tr>
+            </thead>
+            <tbody data-rows>
+              {plan.rows.map((r) => (
+                <tr><th scope="row">{r.month}</th><td>{peso(r.payment)}</td><td>{peso(r.interest)}</td><td>{peso(r.principal)}</td><td>{peso(r.balance)}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="band band-haze" aria-labelledby="h-worked">
+    <div class="wrap-narrow">
+      <div class="section-head">
+        <p class="eyebrow">How it’s worked out</p>
+        <h2 id="h-worked">The standard formula, in exact decimals.</h2>
+      </div>
+      <div class="prose-block">
+        <p>The monthly payment is the level payment that repays the loan in equal monthly installments:</p>
+        <p class="formula">Payment = <span class="nowrap">P × r × (1 + r)<sup>n</sup></span> ÷ <span class="nowrap">((1 + r)<sup>n</sup> − 1)</span></p>
+        <p>P is the amount borrowed, r the yearly rate ÷ 12, and n the number of months. It’s worked out in exact decimals, never floating point, and rounded half up to the centavo or cent, exactly as Lucento suggests the monthly amortization when you add a loan. With no interest, it’s the amount ÷ the months, rounded up so the payments never fall short.</p>
+        <p>Each month’s interest is the yearly rate ÷ 12 on what’s still owed. The rest of the payment comes off the balance, and the last payment is whatever clears it, so it can differ slightly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="h-track">
+    <div class="wrap detail guide-detail">
+      <div class="detail-copy">
+        <p class="eyebrow">Then, in Lucento</p>
+        <h2 id="h-track">Track it to the last installment.</h2>
+        <p class="lede">Add the loan with its rate and term and Lucento suggests the monthly payment, worked out the same way as this calculator; keep it or use your contract’s figure. Give it a reminder date and the payments join your schedule, already filled in, and each one counts down the installments.</p>
+        <a class="link-arrow" href="/loan-tracker/">How Lucento tracks loans <Fragment set:html={arrow} /></a>
+      </div>
+      <div class="detail-art">
+        <Phone file="f-loan" treatment="focus" region={[0.05, 0.075, 0.9, 0.205]} max={560} alt="A car loan in Lucento at 24% a year: ₱108,000.00 remaining, 3 of 24 installments paid." sizes="(min-width: 56em) 270px, 64vw" />
+      </div>
+    </div>
+  </section>
+</GuidePage>
+
+<script>
+  import { loanPlan, parseMonths, parseRate } from '../lib/loan';
+  import { digitsOf, parseAmount } from '../lib/amount-input';
+  import { amountMessage, ridingResult } from '../lib/calc-ui';
+  import { formatMinor } from '../lib/money';
+
+  const root = document.querySelector<HTMLElement>('[data-loan-calc]');
+  if (root) {
+    const $ = <T extends Element>(selector: string) => document.querySelector<T>(selector)!;
+    const amount = $<HTMLInputElement>('#loan-amount');
+    const currency = $<HTMLSelectElement>('#loan-currency');
+    const rate = $<HTMLInputElement>('#loan-rate');
+    const term = $<HTMLInputElement>('#loan-term');
+    const unit = $<HTMLSelectElement>('#loan-unit');
+    const out = (name: string) => root.querySelector<HTMLElement>(`[data-out="${name}"]`)!;
+    const rowsBody = $<HTMLTableSectionElement>('[data-rows]');
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const form = root.querySelector('form')!;
+
+    const peek = root.querySelector<HTMLElement>('[data-peek]')!;
+    const figures = [...root.querySelectorAll<HTMLElement>('[data-figures]')];
+    const schedule = $<HTMLDetailsElement>('.schedule');
+    const table = schedule.querySelector<HTMLElement>('.table-scroll')!;
+    // Open from 48em, where the table fits beside nothing else; on phones it waits for a tap (critic r2 P3-12).
+    if (!window.matchMedia('(min-width: 48em)').matches) schedule.open = false;
+
+    const showError = (input: HTMLInputElement, message: string | null) => {
+      const error = document.getElementById(`${input.id}-error`)!;
+      error.textContent = message ?? '';
+      error.hidden = message === null;
+      input.setAttribute('aria-invalid', String(message !== null));
+    };
+
+    let announce = 0;
+    const say = (text: string) => {
+      window.clearTimeout(announce);
+      announce = window.setTimeout(() => {
+        status.textContent = text;
+      }, 800);
+    };
+    // speak: false for the first fill, so a screen reader isn't told a result nobody asked for (critic r1 P1-5).
+    const update = (speak = true) => {
+      const code = currency.value;
+      const digits = digitsOf(code);
+      const money = (minor: bigint) => {
+        const n = Number(minor);
+        if (!Number.isSafeInteger(n)) throw new RangeError('too large');
+        return formatMinor(n, { currency: code });
+      };
+      const a = parseAmount(amount.value, digits, code);
+      const r = parseRate(rate.value);
+      const t = parseMonths(term.value, unit.value === 'years' ? 'years' : 'months');
+      showError(amount, amountMessage(a, code, 'Enter the amount borrowed.', '150,000'));
+      showError(rate, r.ok ? null : r.reason === 'empty' ? 'Enter the yearly rate, or 0 if there’s no interest.' : r.reason === 'range' ? 'The rate goes up to 100% a year.' : 'Use a number like 12 or 7.25, with up to two decimals.');
+      showError(term, t.ok ? null : t.reason === 'empty' ? 'Enter the term.' : t.reason === 'range' ? 'From 1 month to 50 years (600 months).' : `Use a whole number of ${unit.value}.`);
+
+      let problem: string | null = null;
+      let plan = null;
+      if (a.ok && r.ok && t.ok) {
+        plan = loanPlan(a.value, t.value, r.value, digits);
+        if (!plan || plan.payment <= 0n) problem = 'That amount is too small to repay over so many months.';
+      } else {
+        problem = 'Fix what’s marked to see the payment.';
+      }
+
+      const error = out('error');
+      const stale = (isStale: boolean) => {
+        root.classList.toggle('is-stale', isStale);
+        // Struck-through figures are out of date: hidden from screen readers until they're right again. The table
+        // can't take aria-hidden (it's focusable), so it goes inert, and its note says why (critic r2 P2-3).
+        figures.forEach((f) => (isStale ? f.setAttribute('aria-hidden', 'true') : f.removeAttribute('aria-hidden')));
+        schedule.classList.toggle('is-stale', isStale);
+        table.inert = isStale;
+        if (isStale) $<HTMLElement>('[data-out="each"]').textContent = 'These rows are out of date. Fix what’s marked above to update them.';
+      };
+      stale(problem !== null);
+      if (problem !== null || !plan) {
+        error.textContent = problem;
+        error.hidden = false;
+        const fieldError = [amount, rate, term].map((i) => document.getElementById(`${i.id}-error`)!).find((e) => !e.hidden);
+        if (speak) say(fieldError?.textContent || problem || '');
+        return;
+      }
+      try {
+        const last = plan.rows.at(-1)!;
+        out('payment').textContent = money(plan.payment);
+        out('payment').style.setProperty('--chars', String(out('payment').textContent!.length));
+        out('interest').textContent = money(plan.totalInterest);
+        out('total').textContent = money(plan.totalPaid);
+        out('count').textContent = last.payment !== plan.payment ? `${plan.rows.length}, the last ${money(last.payment)}` : `${plan.rows.length}`;
+        $<HTMLElement>('[data-out="each"]').textContent = last.payment !== plan.payment ? `Every payment is ${money(plan.payment)}; the last is ${money(last.payment)}.` : `Every payment is ${money(plan.payment)}.`;
+        out('peek-main').textContent = money(plan.payment);
+        out('peek-sub').textContent = money(plan.totalInterest);
+        const rows = plan.rows.map((row) => {
+          const tr = document.createElement('tr');
+          const th = document.createElement('th');
+          th.scope = 'row';
+          th.textContent = String(row.month);
+          tr.append(th, ...[row.payment, row.interest, row.principal, row.balance].map((v) => {
+            const td = document.createElement('td');
+            td.textContent = money(v);
+            return td;
+          }));
+          return tr;
+        });
+        rowsBody.replaceChildren(...rows);
+        error.hidden = true;
+        if (speak) say(`Monthly payment ${out('payment').textContent}. Total interest ${out('interest').textContent}.`);
+      } catch {
+        stale(true);
+        error.textContent = 'That’s more than this calculator can show. Try a smaller amount.';
+        error.hidden = false;
+        if (speak) say(error.textContent);
+      }
+    };
+
+    [amount, rate, term].forEach((input) => input.addEventListener('input', () => update()));
+    [currency, unit].forEach((select) => select.addEventListener('change', () => update()));
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      update();
+    });
+    update(false);
+
+    // Phones: the one-line result rides along the form until the result card itself comes into view.
+    ridingResult(form, root.querySelector<HTMLElement>('.calc-result')!, peek);
+  }
+</script>

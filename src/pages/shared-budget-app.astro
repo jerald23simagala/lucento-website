@@ -1,0 +1,107 @@
+---
+/**
+ * Guide: one budget for two people (Lucento Shared, Pro; owner, 2026-12-06). Facts: the homepage's Lucento Shared
+ * dialog and FAQ, lucento-android README "Lucento Shared" and docs/shared (Owner and one Partner, invitation by QR code
+ * or link, the Owner lets them in; labels never hide anything; rules enforced by the server). Told by benefit, not the
+ * full rulebook (WEBSITE_DESIGN.md principle 13).
+ */
+import GuidePage from '../components/site/GuidePage.astro';
+import SharedArt from '../components/site/SharedArt.astro';
+import type { Faq } from '../data/guides';
+
+const faq: Faq[] = [
+  {
+    q: 'Does my partner need Pro?',
+    a: 'No. Only the Owner needs Pro, or Pro Lifetime, whose first 12 months include Lucento Shared. The Partner needs no plan.',
+  },
+  {
+    q: 'Does it work on iPhone?',
+    a: 'No. Lucento is an Android app, so each of you needs your own Android phone.',
+  },
+  {
+    q: 'Can I keep some spending private?',
+    a: 'Not inside a Shared Space. Wallets can be labelled Shared or Personal to keep things organised, but a label never hides anything: both of you see everything in the Space.',
+  },
+  {
+    q: 'How do I invite my partner?',
+    a: 'Show your invitation as a QR code, or send it as a link. Your partner opens it, asks to join, and you let them in.',
+  },
+  {
+    q: 'How quickly do our changes show up?',
+    a: 'As soon as the other phone syncs, which happens when Lucento opens or comes back to the front with an internet connection.',
+  },
+  {
+    q: 'Who can see our records?',
+    a: 'Only the two of you. Access rules on Lucento’s server let the Owner and the Partner open the shared records, and the Partner never sees the Owner’s settings.',
+  },
+];
+---
+
+<GuidePage
+  title="Shared budget app for couples, on two phones | Lucento"
+  description="Lucento Shared lets two people keep one budget, each with their own account on their own Android phone. Only the Owner needs Pro; the Partner needs no plan."
+  crumb="Shared budget app"
+  eyebrow="Lucento Shared"
+  pro
+  h1="One budget for two people,"
+  h1Accent="each on their own phone."
+  lede="Invite one person into your Shared Space: a partner, a parent, a housemate. Each of you uses your own account on your own Android phone, and the other sees your entries once their phone syncs."
+  facts={['Partner needs no plan', 'Two Android phones', 'Invite by QR code or link']}
+  faq={faq}
+  faqTitle="Questions before you share."
+  closing="Free to start. Only the Owner of a Shared Space needs Pro; the Partner needs no plan."
+>
+  <div slot="art" class="guide-art-shared" data-awake>
+    <SharedArt />
+  </div>
+
+  <section class="band" aria-labelledby="h-who">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">Who does what</p>
+        <h2 id="h-who">Both of you record. One of you runs the plan.</h2>
+      </div>
+      <dl class="ledger guide-ledger">
+        <div>
+          <dt>Both of you</dt>
+          <dd>See the same wallets, budgets, goals, debts and schedules. Add, edit or delete any transaction, with who added or changed it shown.</dd>
+        </div>
+        <div>
+          <dt>The Owner <span>needs Pro</span></dt>
+          <dd>Manages the structure: wallets, budgets, goals, categories and schedules, and who is in the Space.</dd>
+        </div>
+        <div>
+          <dt>The Partner <span>no plan needed</span></dt>
+          <dd>Records as they spend, from their own phone, in the Owner’s ledger.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band band-haze" aria-labelledby="h-why-shared">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Why it works</p>
+        <h2 id="h-why-shared">No shared password. No one phone passed around.</h2>
+      </div>
+      <ul class="points">
+        <li>
+          <h3 class="title">Your own accounts</h3>
+          <p>Each of you signs in with your own Google or email account, on your own Android phone, so every entry says who made it.</p>
+        </li>
+        <li>
+          <h3 class="title">Labels, not walls</h3>
+          <p>Mark wallets Shared or Personal to keep the household and your own money apart at a glance. Labels organise; they never hide.</p>
+        </li>
+        <li>
+          <h3 class="title">You let them in</h3>
+          <p>Your invitation is a QR code to scan or a link to send. Whoever opens it only asks to join; nobody is in until you say so.</p>
+        </li>
+        <li>
+          <h3 class="title">Rules kept by the server</h3>
+          <p>Who can see and change what is enforced by Lucento’s server, not just by the app.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+</GuidePage>

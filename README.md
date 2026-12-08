@@ -44,7 +44,8 @@ either. Don't edit `tokens.css` by hand; `npm run verify` fails if it is stale.
 ### The website's design (2026-11-08)
 
 The site is one page for the whole product plus `/privacy`, `/terms`, `/delete-account`, `/auth/confirmed` and `/join`
-(where a Lucento Shared invitation lands when the app can't open it);
+(where a Lucento Shared invitation lands when the app can't open it), and since 2026-12-06 six feature guides and two
+free calculators that answer specific searches (`src/data/guides.ts`; no ads on the site);
 `/pricing`, `/how-to` and `/demo` (the retired interactive demo) redirect. **Read `docs/WEBSITE_DESIGN.md` first**: it holds the permanent
 design principles (typography first, real app screens, no template card grids, purposeful motion, designed mobile
 layouts) and the system. `CLAUDE.md` summarises them for Claude.
@@ -83,14 +84,18 @@ docs/WEBSITE_DESIGN.md      Design principles and system (read first)
 src/styles/                 site.css, tokens.css + horizon-tokens.css (generated)
 src/layouts/SiteLayout      Every page: inlined CSS and fonts, header, footer, structured data
 src/components/site/        Header, Footer, PlayCta, Phone + StatusBar (phone template), HeroStage, ThemeStudio,
-                            TypeDemo, FeatureIcon, SharedArt, Dialog + DialogScript, Pricing
+                            TypeDemo, FeatureIcon, SharedArt, Dialog + DialogScript, Pricing, GuidePage (guides and tools)
 src/components/             ContentPage + LegalBody (reading pages)
-src/data/                   content.ts (screens, themes, FAQ), plans.ts, site.ts (contact, Play link, playListed),
+src/data/                   content.ts (screens, themes, FAQ), plans.ts, guides.ts (guides and tools), site.ts (contact, Play link, playListed),
                             screen-tops.json (generated), demo.ts, legal.ts (generated from the app: tools/legal/export_legal.py — don't edit)
 src/pages/                  index, privacy, terms, delete-account (Play's account-deletion page),
-                            auth/confirmed, join (Lucento Shared invitations), api/* (AI proxy, billing), 404, robots.txt
-src/lib/                    money.ts (amounts), join-link.ts (the invitation code and the app's intent)
-e2e/                        Playwright checks: home.spec.ts, join.spec.ts, security.spec.ts (built site), api.spec.ts
+                            auth/confirmed, join (Lucento Shared invitations), api/* (AI proxy, billing), 404, robots.txt,
+                            the guides (offline-budget-app, receipt-scanner, bill-tracker, loan-tracker,
+                            multi-currency-budget-app, shared-budget-app) and tools (loan-calculator, budget-calculator)
+src/lib/                    money.ts (amounts), join-link.ts (the invitation code and the app's intent), decimal.ts +
+                            loan.ts (the app's loan maths, checked against Java vectors), amount-input.ts, budget-split.ts
+scripts/loan-vectors/       LoanVectors.java: the app's formula, writes src/lib/loan.vectors.json
+e2e/                        Playwright checks: home.spec.ts, guides.spec.ts, join.spec.ts, security.spec.ts (built site), api.spec.ts
 brand/logo/                 Rising Crest logo: symbol, wordmark, lockups, Android
 public/                     screens/, brand/scenery/, og-lucento.png, favicon
 ```
