@@ -13,10 +13,11 @@
  * click. Nothing is sent to Lucento, and nothing is kept after the tab closes.
  */
 
-export type PlayPlace = 'header' | 'hero' | 'finale' | 'join';
+export type PlayPlace = 'header' | 'hero' | 'finale' | 'join' | 'guide_hero' | 'guide_finale';
 
-/** The site's Google Play buttons: header, hero, closing band, and /join (the Lucento Shared invitation page). */
-export const PLAY_PLACES: readonly PlayPlace[] = ['header', 'hero', 'finale', 'join'];
+/** The site's Google Play buttons: header, hero, closing band, /join (the Lucento Shared invitation page), and the
+ * guides' and calculators' top and closing buttons. */
+export const PLAY_PLACES: readonly PlayPlace[] = ['header', 'hero', 'finale', 'join', 'guide_hero', 'guide_finale'];
 
 export interface IncomingTags {
   source?: string | null;

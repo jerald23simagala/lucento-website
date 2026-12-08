@@ -40,9 +40,11 @@ test('tags accept only short plain words', () => {
   assert.equal(playReferrer('hero', { source: 'a=b', campaign: '%26' }), 'utm_source=website&utm_medium=website_hero&utm_campaign=site');
 });
 
-test('only the four buttons are places', () => {
+test('only the six buttons are places', () => {
   assert.equal(asPlace('hero'), 'hero');
   assert.equal(asPlace('join'), 'join');
+  assert.equal(asPlace('guide_hero'), 'guide_hero');
+  assert.equal(asPlace('guide_finale'), 'guide_finale');
   assert.equal(asPlace('footer'), null);
   assert.equal(asPlace(undefined), null);
 });
