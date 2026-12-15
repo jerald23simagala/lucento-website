@@ -46,6 +46,22 @@ const groups = [
       <div class="footer-brand">
         <a class="brand" href="/" aria-label="Lucento home"><Lockup /></a>
         <p class="muted">A personal finance app for Android: wallets, budgets, bills, goals, debts and insights in one clear view.</p>
+        {
+          /* Home page only (site.applauncher): the one page whose policy lets their image in. No Referer goes with it. */
+          here === '/' && (
+            <a class="footer-badge" href={site.applauncher.href} target="_blank" rel="noopener">
+              <img
+                src={site.applauncher.badge}
+                alt="Lucento on applauncher.dev"
+                width="204"
+                height="50"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+              />
+            </a>
+          )
+        }
       </div>
       <div class="footer-links">
         {

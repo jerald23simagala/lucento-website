@@ -87,6 +87,22 @@ test.describe('built site: security headers and content security policy', () => 
     await context.close();
   });
 
+  test('only the home page shows the applauncher.dev badge and lets its image in', async ({ page, request }) => {
+    // src/data/site.ts site.applauncher (owner 2026-12-14): the one outside image on the site, on "/" alone.
+    const imgSrc = (csp: string) => /img-src ([^;]*)/.exec(csp)?.[1] ?? '';
+    expect(imgSrc((await request.get('/')).headers()['content-security-policy'])).toBe("'self' data: https://applauncher.dev");
+    for (const path of PAGES.filter((p) => p !== '/')) {
+      const res = await request.get(path);
+      expect(imgSrc(res.headers()['content-security-policy']), path).toBe("'self' data:");
+      expect(await res.text(), path).not.toContain('https://applauncher.dev/badge/'); // /privacy names the site in words
+    }
+    await page.goto('/');
+    const badge = page.getByRole('link', { name: 'Lucento on applauncher.dev' });
+    await expect(badge).toHaveAttribute('href', 'https://applauncher.dev/apps/lucento-2/');
+    await expect(badge).toHaveAttribute('rel', 'noopener'); // followable: no nofollow
+    await expect(badge.locator('img')).toHaveAttribute('referrerpolicy', 'no-referrer');
+  });
+
   test('every page sends the security headers', async ({ request }) => {
     const res = await request.get('/');
     const h = res.headers();

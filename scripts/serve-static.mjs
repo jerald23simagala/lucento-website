@@ -14,7 +14,7 @@ if (!existsSync(join(root, 'index.html'))) {
   process.exit(1);
 }
 const config = JSON.parse(readFileSync(fileURLToPath(new URL('../vercel.json', import.meta.url)), 'utf8'));
-// vercel.json sources used here are "/(.*)" and "/api/(.*)": path-to-regexp groups map onto plain regular expressions.
+// vercel.json sources used here are "/(.*)", "/" and "/api/(.*)": path-to-regexp groups map onto plain regular expressions.
 const rules = (config.headers ?? []).map((r) => ({ re: new RegExp(`^${r.source}$`), headers: r.headers }));
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain', '.json': 'application/json', '.webp': 'image/webp' };
 

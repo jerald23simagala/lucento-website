@@ -9,6 +9,16 @@ export const site = {
    * says "coming soon" and never links to a store page that doesn't exist yet.
    */
   playListed: true,
+  /**
+   * Lucento's listing on applauncher.dev, an app launch directory (approved 2026-12-14). Owner 2026-12-14: their live
+   * badge, on the home page only (src/components/site/Footer.astro). Its image loads from their server, so vercel.json
+   * lets applauncher.dev images in on "/" alone and the privacy page says so; every other page, /join above all, still
+   * reaches nothing but this site. The link stays followable: that is what makes their link back to the site dofollow.
+   */
+  applauncher: {
+    href: 'https://applauncher.dev/apps/lucento-2/',
+    badge: 'https://applauncher.dev/badge/lucento-2.svg?theme=light&size=md',
+  },
   /** Google Play's own subscription page for Lucento: where a subscription is cancelled. */
   manageSubscriptionsUrl: 'https://play.google.com/store/account/subscriptions?package=com.lucento.app',
   /**
