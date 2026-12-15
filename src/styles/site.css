@@ -1040,6 +1040,8 @@ html:not(.js) .sheet:target { display: block; position: static; width: auto; mar
 .footer-grid { display: grid; gap: var(--space-8); }
 .footer-brand { display: grid; gap: var(--space-3); align-content: start; max-width: 22rem; }
 .footer-brand .lockup { height: 28px; width: auto; color: var(--color-ink); }
+.footer-badge { justify-self: start; display: inline-flex; border-radius: 13px; }
+.footer-badge img { display: block; width: 204px; height: 50px; }
 .footer-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--space-6); }
 .footer-links h2 { font-size: var(--text-eyebrow); font-weight: 800; letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--color-ink-muted); margin-bottom: var(--space-2); }
 .footer-links ul { padding: 0; list-style: none; display: grid; }
