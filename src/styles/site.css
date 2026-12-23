@@ -603,6 +603,11 @@ a.play.is-badge:hover { background: none; }
 
 /* the replica's states */
 .type-demo:not([data-state='ready']) .sim-after-send { display: flex; }
+/* Lumi as in the app (0.5.25): greets an empty chat, then thinks, asks or is happy in the reply. */
+.type-demo:not([data-state='ready']) .sim-hint img { display: none; }
+.type-demo:not([data-state='reading']) .lumi-reading,
+.type-demo:not([data-state='review']) .lumi-check,
+.type-demo:not(:is([data-state='picked'], [data-state='saving'], [data-state='saved'])) .lumi-ready { display: none; }
 .type-demo:not([data-state='ready']) .sim-typed { display: none; }
 .type-demo:not([data-state='ready']) .sim-placeholder { display: inline; }
 .type-demo:not([data-state='ready']) .sim-send { background: var(--a-container); color: var(--a-muted); cursor: default; }

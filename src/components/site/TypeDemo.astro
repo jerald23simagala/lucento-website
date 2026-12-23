@@ -183,7 +183,7 @@ const { headless = false } = Astro.props as { headless?: boolean };
             </div>
             <div class="sim-chat" data-chat>
               <div class="sim-hint">
-                <img src="/mascot/composer-160.webp" alt="" width="160" height="160" loading="lazy" decoding="async" />
+                <img src="/mascot/lumi-welcoming-160.webp" alt="" width="160" height="160" loading="lazy" decoding="async" />
                 <div><b>Tell me about your transaction</b><small>You can write naturally, like “Lunch 250 and groceries 800” or “Transfer 5,000 to savings.”</small></div>
               </div>
               <div class="sim-after-send">
@@ -191,7 +191,9 @@ const { headless = false } = Astro.props as { headless?: boolean };
                 <p class="sim-said">{message.map((line, i) => <>{line}{i < message.length - 1 && <br />}</>)}</p>
                 <p class="sim-meta"><span class="sim-edit"><Fragment set:html={svg(I.edit)} />Edit message</span><span>9:41 AM</span></p>
                 <div class="sim-reply">
-                  <img src="/mascot/composer-160.webp" alt="" width="160" height="160" loading="lazy" decoding="async" />
+                  <img class="lumi-reading" src="/mascot/lumi-thinking-96.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />
+                  <img class="lumi-check" src="/mascot/lumi-curious-96.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />
+                  <img class="lumi-ready" src="/mascot/lumi-happy-96.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />
                   <div class="sim-card">
                     <p class="sim-reading"><span class="sim-dots" aria-hidden="true"><i></i><i></i><i></i></span>Reading…</p>
                     <p class="sim-reply-line"><span class="when-open">Here are 3 transactions — 1 needs a look:</span><span class="when-ready">Got it! Here are 3 transactions I’ll add:</span></p>

@@ -150,7 +150,7 @@ const build = (subject: string, l: Layout): Email => ({ subject, html: html(l), 
 export function welcomeEmail(address: string): Email {
   return build('Welcome to Lucento', {
     preheader: 'Your account is ready. Three things that make the first week easy.',
-    mascot: { src: '/email/welcome-mascot.png', alt: 'Lucento’s mascot holding a torch' },
+    mascot: { src: '/email/welcome-mascot.png', alt: 'Lumi, Lucento’s little light' },
     heading: 'You’re all set',
     lead:
       'Your Lucento account is ready. Lucento still works fully on your phone, and with sync on, your records are ' +
@@ -237,7 +237,7 @@ export function proPurchaseEmail(address: string, p: ProPurchase): Email {
     if (p.orderId) facts.push(['Order', p.orderId]);
     return build('Pro Lifetime is yours', {
       preheader: 'Pay once, keep it. Here’s what’s yours and what’s included for the first year.',
-      mascot: { src: '/email/pro-mascot.png', alt: 'Lucento’s mascot' },
+      mascot: { src: '/email/pro-mascot.png', alt: 'Lumi, Lucento’s little light' },
       heading: 'Pro Lifetime is yours',
       lead:
         'Thank you for backing Lucento. Every Pro feature is unlocked on your phone now, and it keeps working offline. ' +
@@ -258,7 +258,7 @@ export function proPurchaseEmail(address: string, p: ProPurchase): Email {
   if (p.productId === 'lucento_cloud') {
     return build('Lucento Cloud is on', {
       preheader: 'Cloud sync, Shared and the AI adviser are back on your Lifetime plan.',
-      mascot: { src: '/email/pro-mascot.png', alt: 'Lucento’s mascot' },
+      mascot: { src: '/email/pro-mascot.png', alt: 'Lumi, Lucento’s little light' },
       heading: 'Lucento Cloud is on',
       lead: 'Thank you. Your Lifetime plan has its online services again.',
       facts,
@@ -274,7 +274,7 @@ export function proPurchaseEmail(address: string, p: ProPurchase): Email {
     preheader: trial
       ? 'Every Pro feature is unlocked for your free trial. Cancel before it ends and you won’t be charged.'
       : 'Every Pro feature is unlocked. Here’s what you can do now.',
-    mascot: { src: '/email/pro-mascot.png', alt: 'Lucento’s mascot' },
+    mascot: { src: '/email/pro-mascot.png', alt: 'Lumi, Lucento’s little light' },
     heading: trial ? 'Your Pro trial has started' : 'Welcome to Lucento Pro',
     lead: trial
       ? `Every Pro feature is unlocked for your free trial.${ends ? ` Google Play charges for the year on ${ends} unless you cancel before then.` : ' Cancel before it ends and you won’t be charged.'}`
