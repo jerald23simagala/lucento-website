@@ -200,7 +200,9 @@ cropped by lucento-studio `qa/crop-screen.mjs` (the real status and navigation b
 WebP). Then run `node scripts/screen-tops.mjs`. Last capture: app main ecec362 (after 0.5.20, with android #154's
 on-pace demo month) on 2026-11-27, with the demo year's history (`demoHistory`). `f-wallet-rows` comes from a second
 `tour-php` run of the same build, because the first run's 12b caught the card gallery (android #165 makes the tour wait
-for the rows). Only files the page shows are published: dialog screens have no 720 px file, and an e2e test checks every
+for the rows). `f-bell`, `s-dashboard`,
+`f-scan-receipt` and `f-scan-statement` were captured again from 0.5.25 on 2026-12-23, when Lumi replaced the old mascot (the
+bell panel no longer shows one). Only files the page shows are published: dialog screens have no 720 px file, and an e2e test checks every
 file in `public/screens`.
 
 The emulator: AVD `Lucento_Shots_API35` (medium phone, 420 dpi, `google_apis_playstore` image), 3-button navigation
