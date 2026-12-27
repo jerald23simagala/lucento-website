@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["6JU96Z5K9N.com.lucento.app"],
+        "components": [{ "/": "/join" }, { "/": "/join/" }]
+      }
+    ]
+  }
+}
