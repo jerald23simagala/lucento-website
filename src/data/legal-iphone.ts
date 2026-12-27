@@ -210,6 +210,7 @@ export const privacy: LegalDocument = {
       "title": "Deleting your account and data",
       "items": [
         "In the app: Settings › Account & sync › Delete my account. It deletes your account and everything stored with it on Lucento’s servers straight away — your synced records, plan records, Shared Space and AI request counts — and erases this phone’s records.",
+        "After you delete your account, the server keeps what Apple last said about a purchase (the product, its dates and any refund) under a scrambled number, with no account or name, so a refunded purchase stays refunded.",
         "Without the app: follow the steps at www.lucentoapp.com/delete-account, or email lucentoapp@gmail.com from your account’s address. We delete the account within 30 days and reply to confirm.",
         "Usage counts aren’t linked to your account: they’re deleted after 90 days, or as soon as you turn them off. Short-lived technical logs at our hosting providers expire on their own. Records on a phone without an account stay on it until you delete them or the app."
       ]
