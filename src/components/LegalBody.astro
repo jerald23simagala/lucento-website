@@ -1,19 +1,21 @@
 ---
-/** The sections of one legal document, as the app shows them (src/data/legal.ts is generated from the app). */
+/** The sections of one legal document, as the app shows them (src/data/legal.ts is generated from the Android app). */
 import type { LegalSection } from '../data/legal';
 
 interface Props {
   sections: LegalSection[];
+  /** Two documents share a page, so the second one's section addresses begin with this. */
+  prefix?: string;
 }
 
-const { sections } = Astro.props;
-const slug = (title: string) => title.replace(/\W+/g, '-').replace(/^-|-$/g, '').toLowerCase();
+const { sections, prefix = '' } = Astro.props;
+const slug = (title: string) => prefix + title.replace(/\W+/g, '-').replace(/^-|-$/g, '').toLowerCase();
 ---
 
 {
   sections.map((section) => (
     <section aria-labelledby={slug(section.title)}>
-      <h2 id={slug(section.title)}>{section.title}</h2>
+      <h3 id={slug(section.title)}>{section.title}</h3>
       <ul class="content-list">
         {section.items.map((item) => (
           <li>{item}</li>

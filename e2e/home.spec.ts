@@ -733,6 +733,21 @@ test('privacy, terms, deletion and confirmation pages respond', async ({ page })
   }
 });
 
+test('privacy and terms hold the text of both apps, each at its own address', async ({ page }) => {
+  for (const [path, android, iphone] of [
+    ['/privacy', 'Google Play handles the payment.', 'Apple handles the payment.'],
+    ['/terms', 'sold through Google Play', 'sold through Apple’s App Store'],
+  ]) {
+    await page.goto(path);
+    await expect(page.getByText(android)).toHaveCount(1);
+    await expect(page.getByText(iphone)).toHaveCount(1);
+    const ids = await page.locator('article [id]').evaluateAll((all) => all.map((element) => element.id));
+    expect(new Set(ids).size, path).toBe(ids.length);
+    await page.getByRole('link', { name: 'iPhone, iPad and Apple Watch' }).click();
+    await expect(page.getByRole('heading', { level: 2, name: 'iPhone, iPad and Apple Watch' })).toBeInViewport();
+  }
+});
+
 test('old addresses lead to their new places', async ({ page }) => {
   for (const old of ['/how-to', '/demo']) {
     await page.goto(old);

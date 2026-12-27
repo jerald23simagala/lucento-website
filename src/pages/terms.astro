@@ -3,18 +3,27 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import ContentPage from '../components/ContentPage.astro';
 import LegalBody from '../components/LegalBody.astro';
 import { terms, UPDATED, VERSION } from '../data/legal';
+import { terms as iphone, UPDATED as IPHONE_UPDATED } from '../data/legal-iphone';
 import { mailto, site } from '../data/site';
 ---
 
 <SiteLayout appTokens
   title="Terms of Use — Lucento"
-  description="The terms for using Lucento, its optional online services and Lucento Pro: subscriptions, Lifetime, cancelling and refunds through Google Play."
+  description="The terms for using Lucento, its optional online services and Lucento Pro: subscriptions, Lifetime, cancelling and refunds through Google Play and the App Store."
 >
-  <ContentPage eyebrow="Terms" title={terms.title} lede={terms.intro}>
+  <ContentPage eyebrow="Terms" title={terms.title} lede="There is one set of terms for each app, because Android and iPhone buy Lucento Pro in different stores.">
     <p class="content-meta" slot="meta">
-      Updated {UPDATED} (version {VERSION}). The app shows the same terms when you create an account. Questions:
-      <a href={mailto('Question about the Terms of Use')}>{site.contactEmail}</a>.
+      Read the terms for <a href="#android">Android</a> or for <a href="#iphone">iPhone, iPad and Apple Watch</a>.
+      The Android app shows its terms when you create an account, the iPhone app in Settings › Privacy &amp; security.
+      Questions: <a href={mailto('Question about the Terms of Use')}>{site.contactEmail}</a>.
     </p>
+    <h2 id="android" class="content-part">Android</h2>
+    <p class="content-meta">Updated {UPDATED} (version {VERSION}).</p>
+    <p>{terms.intro}</p>
     <LegalBody sections={terms.sections} />
+    <h2 id="iphone" class="content-part">iPhone, iPad and Apple Watch</h2>
+    <p class="content-meta">Updated {IPHONE_UPDATED}.</p>
+    <p>{iphone.intro}</p>
+    <LegalBody sections={iphone.sections} prefix="iphone-" />
   </ContentPage>
 </SiteLayout>
