@@ -3,9 +3,10 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import ContentPage from '../components/ContentPage.astro';
 import LegalBody from '../components/LegalBody.astro';
 import { privacy, UPDATED, VERSION } from '../data/legal';
+import { privacy as iphone, UPDATED as IPHONE_UPDATED } from '../data/legal-iphone';
 import { mailto, site } from '../data/site';
 
-// The app's Privacy Policy covers the app. This website adds only what the site itself does.
+// Each app's Privacy Policy covers that app. This website adds only what the site itself does.
 const website = {
   title: 'This website',
   items: [
@@ -20,12 +21,22 @@ const website = {
   title="Privacy Policy — Lucento"
   description="What stays on your phone, what leaves it and when: accounts, cloud sync, Lucento Shared, purchases, exchange rates, the AI features, and how to delete your account."
 >
-  <ContentPage eyebrow="Privacy" title={privacy.title} lede={privacy.intro}>
+  <ContentPage eyebrow="Privacy" title={privacy.title} lede="Lucento is built to work without sending your money anywhere. There is one policy for each app, because Android and iPhone work differently.">
     <p class="content-meta" slot="meta">
-      Updated {UPDATED} (version {VERSION}). The app shows the same policy in Settings › Privacy &amp; security.
+      Read the policy for <a href="#android">Android</a> or for <a href="#iphone">iPhone, iPad and Apple Watch</a>.
+      Each app shows its own in Settings › Privacy &amp; security.
       Questions or data requests: <a href={mailto('Privacy question')}>{site.contactEmail}</a>. To delete your account,
       see <a href="/delete-account">Delete your account</a>.
     </p>
-    <LegalBody sections={[...privacy.sections, website]} />
+    <h2 id="android" class="content-part">Android</h2>
+    <p class="content-meta">Updated {UPDATED} (version {VERSION}).</p>
+    <p>{privacy.intro}</p>
+    <LegalBody sections={privacy.sections} />
+    <h2 id="iphone" class="content-part">iPhone, iPad and Apple Watch</h2>
+    <p class="content-meta">Updated {IPHONE_UPDATED}.</p>
+    <p>{iphone.intro}</p>
+    <LegalBody sections={iphone.sections} prefix="iphone-" />
+    <h2 id="this-website" class="content-part">{website.title}</h2>
+    <ul class="content-list">{website.items.map((item) => <li>{item}</li>)}</ul>
   </ContentPage>
 </SiteLayout>

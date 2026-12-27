@@ -87,7 +87,7 @@ src/components/site/        Header, Footer, PlayCta, Phone + StatusBar (phone te
                             TypeDemo, FeatureIcon, SharedArt, Dialog + DialogScript, Pricing, GuidePage (guides and tools)
 src/components/             ContentPage + LegalBody (reading pages)
 src/data/                   content.ts (screens, themes, FAQ), plans.ts, guides.ts (guides and tools), site.ts (contact, Play link, playListed),
-                            screen-tops.json (generated), demo.ts, legal.ts (generated from the app: tools/legal/export_legal.py — don't edit)
+                            screen-tops.json (generated), demo.ts, legal.ts (generated from the app: tools/legal/export_legal.py — don't edit), legal-iphone.ts (the iPhone app's)
 src/pages/                  index, privacy, terms, delete-account (Play's account-deletion page),
                             auth/confirmed, join (Lucento Shared invitations), api/* (AI proxy, billing), 404, robots.txt,
                             the guides (offline-budget-app, receipt-scanner, bill-tracker, loan-tracker,
