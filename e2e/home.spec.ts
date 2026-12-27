@@ -768,4 +768,7 @@ test('the deletion page works without the app: steps, an email request, and what
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Delete your Lucento account');
   await expect(page.getByRole('link', { name: 'Email a deletion request' })).toHaveAttribute('href', /^mailto:lucentoapp@gmail\.com/);
   await expect(page.getByRole('heading', { name: 'What is kept, and for how long' })).toBeVisible();
+  for (const phone of ['On Android', 'On iPhone']) await expect(page.getByRole('heading', { level: 3, name: phone })).toBeVisible();
+  await expect(page.getByText('Delete my account…')).toBeVisible();
+  await expect(page.getByText('App Store purchases and subscriptions.')).toBeVisible();
 });
